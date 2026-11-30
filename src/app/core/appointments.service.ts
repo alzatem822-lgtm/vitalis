@@ -47,6 +47,7 @@ export class AppointmentsService {
   }
 
   availableTimes(doctorId: string, date: string): string[] {
+    if (!this.catalog.doctor(doctorId)) return [];
     return TIMES.filter(
       (time) =>
         isFutureSlot(date, time) &&
@@ -85,12 +86,15 @@ export class AppointmentsService {
   async cancel(id: string): Promise<void> {
     return locked(KEY, () => {
       const user = this.auth.currentUser();
-      if (!user) return;
-      this.save(
-        readList(KEY, isAppointment).map((item) =>
-          item.id === id && item.userId === user.id ? { ...item, status: 'cancelled' } : item,
-        ),
-      );
+      if (!user) throw new Error('Sign in to cancel an appointment.');
+      const records = readList(KEY, isAppointment);
+      const appointment = records.find((item) => item.id === id && item.userId === user.id);
+      if (!appointment) throw new Error('This appointment is not available in your account.');
+      if (appointment.status === 'cancelled') return;
+      if (!isFutureSlot(appointment.date, appointment.time)) {
+        throw new Error('Only future appointments can be cancelled.');
+      }
+      this.save(records.map((item) => (item.id === id ? { ...item, status: 'cancelled' } : item)));
     });
   }
 

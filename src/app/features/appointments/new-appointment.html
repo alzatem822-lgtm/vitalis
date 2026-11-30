@@ -43,6 +43,9 @@
       } @else {
         <h1>Book an appointment</h1>
         <p>Choose your doctor, clinic and preferred time.</p>
+        @if (error()) {
+          <p class="notice error" role="alert">{{ error() }}</p>
+        }
         <form class="form-grid" [formGroup]="form" (ngSubmit)="reviewBooking()" novalidate>
           <div class="field">
             <label for="booking-doctor">Doctor</label>
