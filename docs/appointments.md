@@ -4,16 +4,16 @@ The booking page collects a doctor, compatible clinic, date and time. Review dis
 
 ## Code map
 
-| File                                         | Purpose                                                                          |
-| -------------------------------------------- | -------------------------------------------------------------------------------- |
-| `features/appointments/new-appointment.ts`   | Form state, link parameters, available choices, review and confirmation.         |
-| `features/appointments/new-appointment.html` | Booking, review, errors and success states.                                      |
-| `core/appointments.service.ts`               | Future slots, duplicate checks, persistence, account isolation and cancellation. |
-| `features/account/account.ts`                | Current-user appointments sorted by date and cancellation state.                 |
-| `features/account/account.html`              | Account greeting, booking history and cancellation prompt.                       |
-| `core/catalog.service.ts`                    | Doctor and clinic IDs and their compatibility.                                   |
+| File                                                             | Purpose                                                                          |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `presentation/pages/appointments/new-appointment.component.ts`   | Form state, link parameters, available choices, review and confirmation.         |
+| `presentation/pages/appointments/new-appointment.component.html` | Booking, review, errors and success states.                                      |
+| `application/appointments.service.ts`                            | Future slots, duplicate checks, persistence, account isolation and cancellation. |
+| `presentation/pages/account/account.component.ts`                | Current-user appointments sorted by date and cancellation state.                 |
+| `presentation/pages/account/account.component.html`              | Account greeting, booking history and cancellation prompt.                       |
+| `application/catalog.service.ts`                                 | Doctor and clinic IDs and their compatibility.                                   |
 
-Paths are relative to `src/app`. Stored records implement the `Appointment` interface in `core/models.ts`.
+Paths are relative to `src/app`. Stored records implement the `Appointment` interface in `domain/models.ts`.
 
 ## Data flow
 
@@ -28,16 +28,16 @@ Paths are relative to `src/app`. Stored records implement the `Appointment` inte
 
 ## Dates and storage
 
-The browser's local date and time determine which slots are in the future. Dates use `YYYY-MM-DD`; times use `HH:mm`. `TIMES` is the small, explicit demonstration schedule. `isFutureSlot` rejects malformed dates, impossible dates, past times and unsupported slots. Storage uses `vitalis.appointments.v1`; cancelled bookings remain in history.
+The browser's local date and time determine which slots are in the future. Dates use `YYYY-MM-DD`; times use `HH:mm`. `APPOINTMENT_TIMES` is the small, explicit demonstration schedule. `isFutureSlot` rejects malformed dates, impossible dates, past times and unsupported slots. Storage uses `vitalis.appointments.v1`; cancelled bookings remain in history.
 
 Each write rereads persistent records. If another tab takes a slot after review, confirmation reports the conflict; Edit details returns to the form with the slot removed. Storage errors do not create an in-memory success state. Local browser storage remains a demo, not a shared clinical booking backend.
 
 ## Changes to practice
 
-- **Add a time:** change `TIMES` in `appointments.service.ts`; the selector reads it through availability. Add a test for the new time.
-- **Change confirmation wording:** edit the confirmed branch in `new-appointment.html`.
+- **Add a time:** change `APPOINTMENT_TIMES` in `domain/appointment-rules.ts`; the selector reads it through availability. Add a test for the new time.
+- **Change confirmation wording:** edit the confirmed branch in `new-appointment.component.html`.
 - **Add an appointment field:** extend `Booking`, the form, HTML input and review summary, then update persistence validation and tests.
-- **Change cancellation rules:** edit `cancel` in the service and the visible condition in `account.html` together.
+- **Change cancellation rules:** edit `cancel` in the service and the visible condition in `account.component.html` together.
 
 ## Acceptance
 

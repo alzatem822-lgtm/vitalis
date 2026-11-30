@@ -1,0 +1,28 @@
+<div class="page-container about-grid">
+  <img
+    class="about-photo"
+    src="images/team.jpg"
+    alt="A medical team together at a clinic"
+    loading="lazy"
+  />
+  <div>
+    <p class="section-label">About Vitalis</p>
+    @if (standalonePage()) {
+      <h1>Compassionate care, clinical excellence</h1>
+    } @else {
+      <h2>Compassionate care, clinical excellence</h2>
+    }
+    <p class="section-description">
+      We bring experienced specialists and modern diagnostic tools together to support you through
+      every stage of your care.
+    </p>
+    <ul class="clinic-benefits-list">
+      <li><v-icon name="check" [size]="17" /> Care from dedicated specialists</li>
+      <li><v-icon name="check" [size]="17" /> Convenient locations across Bogotá</li>
+      <li><v-icon name="check" [size]="17" /> Online appointment booking</li>
+    </ul>
+    <a class="button" [routerLink]="standalonePage() ? '/doctors' : '/about'">
+      {{ standalonePage() ? 'Meet our doctors' : 'Get to know us' }}
+    </a>
+  </div>
+</div>

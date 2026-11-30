@@ -4,16 +4,16 @@ Registration creates a local demo account and signs the visitor in. Sign-in veri
 
 ## Files to open first
 
-| File                                  | Responsibility                                           |
-| ------------------------------------- | -------------------------------------------------------- |
-| `src/app/features/auth/register.ts`   | Typed registration controls, validators and submission.  |
-| `src/app/features/auth/register.html` | Labels, individual error messages and submit button.     |
-| `src/app/features/auth/login.ts`      | Sign-in form and credential submission.                  |
-| `src/app/features/auth/login.html`    | Sign-in fields, errors and links.                        |
-| `src/app/features/auth/auth-form.ts`  | Name validation, matching passwords and readable errors. |
-| `src/app/core/auth.service.ts`        | Accounts, password verification, session and sign-out.   |
-| `src/app/core/auth.guard.ts`          | Access checks and allowed return destinations.           |
-| `src/app/app.routes.ts`               | Applies the guard to `/account` and `/appointments/new`. |
+| File                                                      | Responsibility                                           |
+| --------------------------------------------------------- | -------------------------------------------------------- |
+| `src/app/presentation/pages/auth/register.component.ts`   | Typed registration controls, validators and submission.  |
+| `src/app/presentation/pages/auth/register.component.html` | Labels, individual error messages and submit button.     |
+| `src/app/presentation/pages/auth/login.component.ts`      | Sign-in form and credential submission.                  |
+| `src/app/presentation/pages/auth/login.component.html`    | Sign-in fields, errors and links.                        |
+| `src/app/presentation/pages/auth/auth-form.ts`            | Name validation, matching passwords and readable errors. |
+| `src/app/application/auth.service.ts`                     | Accounts, password verification, session and sign-out.   |
+| `src/app/presentation/pages/auth/auth.guard.ts`           | Access checks and allowed return destinations.           |
+| `src/app/app.routes.ts`                                   | Applies the guard to `/account` and `/appointments/new`. |
 
 ## Registration and sign-in
 
@@ -25,7 +25,7 @@ Registration creates a local demo account and signs the visitor in. Sign-in veri
 6. On reload, the service matches the saved session ID to a stored account. Missing accounts or malformed stored lists leave the visitor signed out.
 7. Sign-out removes the saved session and clears the signal. The header then navigates home. Opening a protected route again invokes the guard.
 
-The local demo is browser-specific. The `locked` storage helper serializes writes where the browser supports Web Locks. This helps prevent simultaneous registrations from overwriting each other. It does not turn local storage into a backend.
+The local demo is browser-specific. The `StoragePort.runExclusive` operation serializes writes where the browser supports Web Locks. This helps prevent simultaneous registrations from overwriting each other. It does not turn local storage into a backend.
 
 ## Returning to a booking
 
@@ -37,8 +37,8 @@ The local demo is browser-specific. The `locked` storage helper serializes write
 
 ## Common changes during the demonstration
 
-- **Change the minimum password length:** update `Validators.minLength` in `register.ts`, `minlength` and the help text in `register.html`, and the minimum check in `AuthService.register`. Keep them consistent and update the tests.
-- **Change a field error:** edit the relevant message in `register.html` or `login.html`. Validators remain in TypeScript.
+- **Change the minimum password length:** update `Validators.minLength` in `register.component.ts`, `minlength` and the help text in `register.component.html`, and the minimum check in `AuthService.register`. Keep them consistent and update the tests.
+- **Change a field error:** edit the relevant message in `register.component.html` or `login.component.html`. Validators remain in TypeScript.
 - **Add a registration field:** add a typed form control and its labelled input. If it must persist, update the input/user model and the account creation in the service too.
 - **Protect another route:** add `canActivate: [authGuard]` in `app.routes.ts`. If sign-in should resume that destination, explicitly allow it in `safeDestination`.
 

@@ -5,13 +5,13 @@ Both team members must explain the complete application and make a small change 
 ## Reading order
 
 1. `src/app/app.ts` and `app.routes.ts`: the shell contains shared header/footer and the route outlet; route entries lazy-load individual pages.
-2. `src/app/core/models.ts` and `catalog.service.ts`: understand the data shapes and the IDs linking doctors, specialties and clinics.
-3. `features/auth/register.ts`, `register.html`, `auth-form.ts` and `core/auth.service.ts`: follow form validation, account creation and the session signal.
-4. `core/auth.guard.ts`: explain why a signed-out visitor gets a URL tree for sign-in and how `returnUrl` preserves the chosen doctor.
-5. `features/appointments/new-appointment.ts` and `.html`, then `core/appointments.service.ts`: follow selections, derived availability, review and the final write-time checks.
-6. `features/account/account.ts` and `.html`: understand the current-account filter and confirmation before cancellation.
-7. `features/account/favorite-list.ts` and `.html`, then `core/favorites.service.ts`: explain how dragging and move buttons call the same ordering logic.
-8. `core/cookie.service.ts`, `core/geolocation.service.ts` and `features/public/contact.ts`: connect consent, preferred clinic, nearest clinic and the manual fallback.
+2. `src/app/domain/models.ts` and `infrastructure/demo-catalog.adapter.ts`: understand the data shapes and the IDs linking doctors, specialties and clinics.
+3. `presentation/pages/auth/register.component.ts`, `register.component.html`, `auth-form.ts` and `application/auth.service.ts`: follow form validation, account creation and the session signal.
+4. `presentation/pages/auth/auth.guard.ts`: explain why a signed-out visitor gets a URL tree for sign-in and how `returnUrl` preserves the chosen doctor.
+5. `presentation/pages/appointments/new-appointment.component.ts` and `.html`, then `application/appointments.service.ts`: follow selections, derived availability, review and the final write-time checks.
+6. `presentation/pages/account/account.component.ts` and `.html`: understand the current-account filter and confirmation before cancellation.
+7. `presentation/pages/account/favorite-list.component.ts` and `.html`, then `application/favorites.service.ts`: explain how dragging and move buttons call the same ordering logic.
+8. `application/cookie.service.ts`, `application/geolocation.service.ts` and `presentation/pages/public/contact.component.ts`: connect consent, preferred clinic, nearest clinic and the manual fallback.
 
 ## Questions and short explanations
 
@@ -36,10 +36,10 @@ Both team members must explain the complete application and make a small change 
 ## Ten minute change exercises
 
 1. Change the minimum password length. Update the form validator, HTML attribute and help text, service minimum and related test. Follow `authentication.md`.
-2. Add a new booking time in the `TIMES` constant. Verify it appears for a future date, can be reserved and disappears after confirmation.
+2. Add a new booking time in the `APPOINTMENT_TIMES` constant. Verify it appears for a future date, can be reserved and disappears after confirmation.
 3. Add a new required booking field. Extend the input model, control, labelled HTML field, summary and storage checks, then update the booking test.
 4. Change a favorite status message. Locate the action handler, edit the string and demonstrate both dragging and a move button.
 5. Change a cookie's lifetime. Locate `chooseConsent` or `rememberClinic`, adjust days and verify consent, reset and reload behavior.
-6. Change the geolocation timeout. Edit `getCurrentPosition` options, keep error handling and demonstrate manual selection after a simulated timeout.
+6. Change the geolocation timeout. Edit `getCurrentPosition` options in `infrastructure/browser-location.adapter.ts`, keep error handling and demonstrate manual selection after a simulated timeout.
 
 Run `npm test -- --watch=false` and `npm run build` after functional changes. Practice on a separate branch and preserve the verified release tag. The actual individual oral demonstration must be completed by each student.

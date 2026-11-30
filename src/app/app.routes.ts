@@ -1,59 +1,72 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/auth.guard';
+import { authGuard } from './presentation/pages/auth/auth.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   {
     path: 'home',
     title: 'Vitalis | Care close to home',
-    loadComponent: () => import('./features/public/home').then((m) => m.Home),
+    loadComponent: () =>
+      import('./presentation/pages/public/home.component').then((m) => m.HomeComponent),
   },
   {
     path: 'specialties',
     title: 'Specialties | Vitalis',
-    loadComponent: () => import('./features/public/specialties').then((m) => m.Specialties),
+    loadComponent: () =>
+      import('./presentation/pages/public/specialties.component').then(
+        (m) => m.SpecialtiesComponent,
+      ),
   },
   {
     path: 'about',
     title: 'About us | Vitalis',
-    loadComponent: () => import('./features/public/about').then((m) => m.About),
+    loadComponent: () =>
+      import('./presentation/pages/public/about.component').then((m) => m.AboutComponent),
   },
   {
     path: 'doctors',
     title: 'Doctors | Vitalis',
-    loadComponent: () => import('./features/public/doctors').then((m) => m.Doctors),
+    loadComponent: () =>
+      import('./presentation/pages/public/doctors.component').then((m) => m.DoctorsComponent),
   },
   {
     path: 'contact',
     title: 'Contact | Vitalis',
-    loadComponent: () => import('./features/public/contact').then((m) => m.Contact),
+    loadComponent: () =>
+      import('./presentation/pages/public/contact.component').then((m) => m.ContactComponent),
   },
   {
     path: 'auth/login',
     title: 'Sign in | Vitalis',
-    loadComponent: () => import('./features/auth/login').then((m) => m.Login),
+    loadComponent: () =>
+      import('./presentation/pages/auth/login.component').then((m) => m.LoginComponent),
   },
   {
     path: 'auth/register',
     title: 'Create account | Vitalis',
-    loadComponent: () => import('./features/auth/register').then((m) => m.Register),
+    loadComponent: () =>
+      import('./presentation/pages/auth/register.component').then((m) => m.RegisterComponent),
   },
   {
     path: 'appointments/new',
     title: 'Book an appointment | Vitalis',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/appointments/new-appointment').then((m) => m.NewAppointment),
+      import('./presentation/pages/appointments/new-appointment.component').then(
+        (m) => m.NewAppointmentComponent,
+      ),
   },
   {
     path: 'account',
     title: 'My account | Vitalis',
     canActivate: [authGuard],
-    loadComponent: () => import('./features/account/account').then((m) => m.Account),
+    loadComponent: () =>
+      import('./presentation/pages/account/account.component').then((m) => m.AccountComponent),
   },
   {
     path: '**',
     title: 'Page not found | Vitalis',
-    loadComponent: () => import('./features/public/not-found').then((m) => m.NotFound),
+    loadComponent: () =>
+      import('./presentation/pages/public/not-found.component').then((m) => m.NotFoundComponent),
   },
 ];

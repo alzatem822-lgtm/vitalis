@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+- Organize the application into domain, application, infrastructure and presentation layers.
+- Isolate browser storage, password hashing, cookies, geolocation and demo data behind small ports.
+- Remove Angular CDK from favorite ordering rules and keep it in the presentation layer.
+- Separate page and layout templates with consistent component filenames.
+- Give CSS classes, theme variables and form IDs descriptive names.
+- Add short single-line comments, an architecture map and a memory-port regression test.
+- Preserve existing routes, saved account data, cookie names and all prior rubric behavior.
+
 ## 1.0.1
 
 - Separated registration, sign-in, account and favorite templates from their TypeScript logic.

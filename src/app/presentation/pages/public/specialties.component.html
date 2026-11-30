@@ -1,0 +1,14 @@
+<section class="page-intro">
+  <div class="page-container">
+    <p class="section-label">Vitalis departments</p>
+    <h1>Specialties</h1>
+    <p>Choose a specialty to see the doctors available for booking.</p>
+  </div>
+</section>
+<section class="page-section page-container" aria-label="Specialty directory">
+  <div class="four-column-grid">
+    @for (item of specialties; track item.id) {
+      <v-specialty-card [specialty]="item" />
+    }
+  </div>
+</section>
