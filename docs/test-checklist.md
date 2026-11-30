@@ -17,7 +17,7 @@ Each team member should repeat the submission walkthrough with a fresh browser p
 
 ## Local verification
 
-- 44 automated tests pass across 11 files. These cover account registration and credentials, session persistence, guards, booking validation and cancellation ownership, duplicate slots, favorite ordering and account isolation, storage failures, cookies and clinic integration.
+- 45 automated tests pass across 12 files. These cover account registration and credentials, session persistence, guards, booking validation and cancellation ownership, duplicate slots, favorite ordering and account isolation, storage failures, cookies and clinic integration. A memory-port test also verifies booking without browser adapters.
 - Browser checks on 30 November 2026 passed registration, invalid and valid sign-in, guarded return URLs, session after reload, booking review/confirmation, persistent history, keep/cancel prompts and two-account isolation.
 - Actual pointer dragging changed favorite order and reload retained it. Move buttons and booking review work at 360 px. All application routes and the 404 were checked at 360, 768 and 1280 px without horizontal overflow; tablet booking was inspected separately.
 - Browser cookie acceptance, clinic selection, remembered clinic after reload and compatible booking navigation passed. Browser console inspection returned no errors in the exercised flow.
@@ -25,3 +25,9 @@ Each team member should repeat the submission walkthrough with a fresh browser p
 - A fresh remote clone of `release/1.0.1` passed `npm ci`, all 44 tests and `npm run build` on 30 November 2026. The initial production bundle is approximately 335 kB before transfer compression. Production-dependency audit reported zero advisories; the existing development toolchain reports moderate advisories and was not upgraded during this delivery.
 
 See [Delivery](delivery.md) for package contents and the human submission steps, and [Study guide](study-guide.md) for individual code explanations and modification exercises.
+
+## Layer and selector regression
+
+After the structural refactor, the existing 44 scenarios remain covered and one memory-port test was added. Domain imports and application/presentation browser boundaries were checked. Label and ARIA references resolve correctly.
+
+Browser regression on 30 November 2026 covered registration with the renamed IDs, preserved doctor selection, confirmation, cancellation, session and order after reload, pointer dragging and mobile move buttons. All ten routes at 360, 768 and 1280 px rendered without horizontal overflow or broken label/ARIA references. Mobile navigation opened and closed after route selection. The exercised browser flow reported no console errors.
