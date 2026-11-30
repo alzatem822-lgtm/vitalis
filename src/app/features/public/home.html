@@ -1,0 +1,98 @@
+<section class="hero" aria-label="Vitalis highlights">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-content" aria-live="polite">
+        <p class="eyebrow hero-eyebrow"><span></span>{{ slide().label }}</p>
+        <h1>
+          {{ slide().first }} <em>{{ slide().second }}</em>
+        </h1>
+        <p class="hero-description">{{ slide().description }}</p>
+        <div class="actions">
+          <a class="button button-light" [routerLink]="slide().path"
+            >{{ slide().action }} <v-icon name="arrow" [size]="19"
+          /></a>
+          @if (selectedSlide() === 0) {
+            <a class="hero-link" routerLink="/doctors">Meet our doctors</a>
+          }
+        </div>
+      </div>
+      <div class="pager" aria-label="Choose a highlight">
+        @for (item of slides; track item.label; let i = $index) {
+          <button
+            type="button"
+            [class.selected]="selectedSlide() === i"
+            [attr.aria-pressed]="selectedSlide() === i"
+            [attr.aria-label]="item.label"
+            (click)="selectedSlide.set(i)"
+          >
+            <span></span>
+          </button>
+        }
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img [src]="slide().image" [alt]="slide().alt" fetchpriority="high" />
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="specialties-title">
+  <div class="container">
+    <header class="section-heading centered">
+      <p class="eyebrow">Our specialties</p>
+      <h2 id="specialties-title">Featured departments</h2>
+      <p>Specialized care for every stage of life.</p>
+    </header>
+    <div class="grid-four">
+      @for (item of specialties; track item.id) {
+        <v-specialty-card [specialty]="item" />
+      }
+    </div>
+    <div class="section-action">
+      <a class="button button-outline" routerLink="/specialties">View all specialties</a>
+    </div>
+  </div>
+</section>
+
+<section class="section tinted" aria-label="About Vitalis"><v-about-panel /></section>
+
+<section class="section" aria-labelledby="doctors-title">
+  <div class="container">
+    <header class="section-heading centered">
+      <p class="eyebrow">Our team</p>
+      <h2 id="doctors-title">Meet our doctors</h2>
+      <p>Get to know the specialists you can book through Vitalis.</p>
+    </header>
+    <div class="grid-three">
+      @for (doctor of doctors; track doctor.id) {
+        <v-doctor-card [doctor]="doctor" />
+      }
+    </div>
+    <div class="section-action">
+      <a class="button button-outline" routerLink="/doctors">View all doctors</a>
+    </div>
+  </div>
+</section>
+
+<section class="section tinted" aria-labelledby="visit-title">
+  <div class="container">
+    <header class="section-heading centered">
+      <p class="eyebrow">Visit us</p>
+      <h2 id="visit-title">Find Vitalis in Bogotá</h2>
+    </header>
+    <div class="visit-grid">
+      <v-clinic-map />
+      <figure class="testimonial">
+        <div class="stars" aria-label="Rated five out of five">★★★★★</div>
+        <blockquote>
+          “I booked my appointment in minutes and found exactly the specialist I needed. The Vitalis
+          team made the whole visit feel easy.”
+        </blockquote>
+        <figcaption>
+          <span class="avatar">CE</span>
+          <div><strong>Carlos Emerson</strong><small>Illustrative patient story</small></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
