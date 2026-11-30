@@ -5,7 +5,7 @@ Vitalis is an English-language Angular frontend for a fictional clinic network i
 ## Team
 
 - Mariana
-- Second team member: add the full name before submission.
+- Santiago Castro Marlés ([Kallst](https://github.com/Kallst))
 
 Use each contributor's own Git identity for their actual contributions. The academic rubric evaluates each team member's commits and individual demonstration.
 
@@ -46,6 +46,8 @@ The production files are written to `dist/vitalis/browser`. A static server shou
 
 See [Rubric requirements](docs/requirements.md), [Acceptance checklist](docs/test-checklist.md) and the [Demo script](docs/demo-script.md).
 
+For registration, session and protected-route changes, start with the [Authentication guide](docs/authentication.md).
+
 ## Mockups
 
 - [Low-fidelity wireframe in English](docs/mockups/low-fidelity.png)
@@ -57,7 +59,15 @@ The original Spanish PNG and HTML are included separately in the sibling `vitali
 
 ## Git workflow
 
-The local repository uses `main`. For team collaboration, use a shared `develop` branch and short-lived `feature/*` or `fix/*` branches. Open PRs against `develop`, review changes and retain individual authorship when merging. The project is ready for a team-owned remote once its owner and visibility are chosen.
+The shared repository is [alzatem822-lgtm/vitalis](https://github.com/alzatem822-lgtm/vitalis). Use `develop` as the integration branch and `main` for verified releases.
+
+- Create each `feature/*` from the latest `develop` and open a PR back to `develop`.
+- Fix a development bug in `fix/*` based on `develop`; fix an unmerged feature in that feature branch.
+- Cut `release/<version>` from verified `develop`. Release fixes branch from and return to that release.
+- Merge the verified release into `main`, create its version tag, then merge the release back into `develop`.
+- A published-version `hotfix/*` starts from `main` and returns to both `main` and `develop`.
+
+The other team member reviews each PR. Use merge commits to preserve individual commits and authorship. Write short English commit messages such as `feat(auth): validate registration fields`, `fix(auth): restore the saved session` or `docs: explain authentication flow`. Do not rewrite published history.
 
 ## Demo limitations
 
