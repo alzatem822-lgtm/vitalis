@@ -1,0 +1,58 @@
+<section class="page-section form-page">
+  <div class="page-container form-container">
+    <a class="text-link back-link" routerLink="/home"><v-icon name="back" [size]="16" /> Home</a>
+    <div class="content-card form-card">
+      <p class="section-label">Patient account</p>
+      <h1>Sign in</h1>
+      <p>Access your appointments and saved doctors.</p>
+      <form class="form-fields" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="form-field">
+          <label for="login-email">Email address</label>
+          <input
+            id="login-email"
+            type="email"
+            autocomplete="username"
+            formControlName="email"
+            required
+            [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+            aria-describedby="login-email-error"
+          />
+          <small id="login-email-error" class="validation-error">
+            @if (form.controls.email.touched && form.controls.email.invalid) {
+              Enter a valid email address.
+            }
+          </small>
+        </div>
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <input
+            id="login-password"
+            type="password"
+            autocomplete="current-password"
+            formControlName="password"
+            required
+            [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+            aria-describedby="login-password-error"
+          />
+          <small id="login-password-error" class="validation-error">
+            @if (form.controls.password.touched && form.controls.password.invalid) {
+              Enter your password.
+            }
+          </small>
+        </div>
+        @if (error()) {
+          <p class="status-message validation-error" role="alert">{{ error() }}</p>
+        }
+        <button class="button" type="submit" [disabled]="form.invalid || busy()">
+          {{ busy() ? 'Signing in…' : 'Sign in' }}
+        </button>
+      </form>
+      <p class="authentication-switch">
+        New to Vitalis?
+        <a class="text-link" routerLink="/auth/register" [queryParams]="{ returnUrl }"
+          >Create an account</a
+        >
+      </p>
+    </div>
+  </div>
+</section>

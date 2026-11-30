@@ -44,6 +44,8 @@ The production files are written to `dist/vitalis/browser`. A static server shou
 
 ## Requirement mapping
 
+Start with the [Architecture guide](docs/architecture.md) to find files by layer and responsibility.
+
 See [Rubric requirements](docs/requirements.md), [Acceptance checklist](docs/test-checklist.md) and the [Demo script](docs/demo-script.md).
 
 For code changes and the individual demonstration, use the [Authentication guide](docs/authentication.md), [Appointment guide](docs/appointments.md), [Favorites guide](docs/favorites.md) and [Study guide](docs/study-guide.md). Release acceptance and remaining human delivery steps are listed in [Delivery](docs/delivery.md).

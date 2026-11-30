@@ -1,0 +1,12 @@
+<section class="page-section section-muted"><v-about-panel [standalonePage]="true" /></section>
+<section class="page-section page-container" aria-labelledby="team-title">
+  <header class="section-heading">
+    <h2 id="team-title">Our medical team</h2>
+    <p>Meet some of the specialists available through Vitalis.</p>
+  </header>
+  <div class="three-column-grid">
+    @for (doctor of team; track doctor.id) {
+      <v-doctor-card [doctor]="doctor" />
+    }
+  </div>
+</section>

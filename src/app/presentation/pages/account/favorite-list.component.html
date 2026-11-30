@@ -1,0 +1,75 @@
+<section class="content-card account-card" aria-labelledby="favorite-doctors-title">
+  <h2 id="favorite-doctors-title">Favorite doctors</h2>
+  <p>
+    Save doctors you’d like to see again. Drag the handle or use the move buttons to change their
+    order.
+  </p>
+  <form class="inline-form favorite-add-form" [formGroup]="form" (ngSubmit)="add()">
+    <label class="visually-hidden" for="favorite-doctor-select">Doctor to save</label>
+    <select id="favorite-doctor-select" formControlName="choice">
+      <option value="">Choose a doctor</option>
+      @for (doctor of available(); track doctor.id) {
+        <option [value]="doctor.id">{{ doctor.fullName }}</option>
+      }
+    </select>
+    <button class="button" type="submit" [disabled]="!choice.value || busy()">Add favorite</button>
+  </form>
+  @if (!ids().length) {
+    <p class="empty-state-message">You haven’t saved any doctors yet.</p>
+  }
+  <ol
+    class="favorite-doctor-list"
+    cdkDropList
+    [cdkDropListDisabled]="busy()"
+    (cdkDropListDropped)="drop($event)"
+  >
+    @for (id of ids(); track id; let i = $index; let last = $last) {
+      <li cdkDrag class="favorite-doctor-card" [cdkDragDisabled]="busy()">
+        <span cdkDragHandle class="favorite-drag-handle" aria-hidden="true"
+          ><v-icon name="grip"
+        /></span>
+        <div class="favorite-doctor-details">
+          <strong>{{ catalog.doctor(id)?.fullName }}</strong>
+          <a class="text-link" routerLink="/appointments/new" [queryParams]="{ doctorId: id }"
+            >Book appointment</a
+          >
+        </div>
+        <div class="button-group favorite-doctor-actions">
+          <button
+            class="icon-button"
+            type="button"
+            title="Move up"
+            [attr.aria-label]="'Move up ' + catalog.doctor(id)?.fullName"
+            [disabled]="i === 0 || busy()"
+            (click)="move(id, -1)"
+          >
+            <v-icon name="up" [size]="17" />
+          </button>
+          <button
+            class="icon-button"
+            type="button"
+            title="Move down"
+            [attr.aria-label]="'Move down ' + catalog.doctor(id)?.fullName"
+            [disabled]="last || busy()"
+            (click)="move(id, 1)"
+          >
+            <v-icon name="down" [size]="17" />
+          </button>
+          <button
+            class="icon-button"
+            type="button"
+            title="Remove favorite"
+            [disabled]="busy()"
+            [attr.aria-label]="'Remove ' + catalog.doctor(id)?.fullName"
+            (click)="remove(id)"
+          >
+            <v-icon name="close" [size]="17" />
+          </button>
+        </div>
+      </li>
+    }
+  </ol>
+  <p role="status" [class.visually-hidden]="!message()" class="favorite-order-status">
+    {{ message() }}
+  </p>
+</section>

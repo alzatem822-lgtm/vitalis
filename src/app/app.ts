@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Header } from './layout/header';
-import { Footer } from './layout/footer';
-import { CookieBanner } from './layout/cookie-banner';
+import { HeaderComponent } from './presentation/layout/header.component';
+import { FooterComponent } from './presentation/layout/footer.component';
+import { CookieBannerComponent } from './presentation/layout/cookie-banner.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, CookieBanner],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, CookieBannerComponent],
   template: `
     <a class="skip-link" href="#main-content">Skip to content</a>
     <v-header />

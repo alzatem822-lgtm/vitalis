@@ -1,13 +1,17 @@
+import { browserProviders } from './infrastructure/browser.providers';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
-import { AuthService } from './core/auth.service';
+import { AuthService } from './application/auth.service';
 
 describe('Vitalis routing', () => {
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({ imports: [App], providers: [provideRouter(routes)] });
+    TestBed.configureTestingModule({
+      imports: [App],
+      providers: [...browserProviders, provideRouter(routes)],
+    });
   });
 
   it('renders the home page and all four public navigation links', async () => {
@@ -18,7 +22,7 @@ describe('Vitalis routing', () => {
     await fixture.whenStable();
     const view = fixture.nativeElement as HTMLElement;
     expect(view.querySelector('h1')?.textContent).toContain('Expert care.');
-    expect(view.querySelectorAll('.nav-links a')).toHaveLength(4);
+    expect(view.querySelectorAll('.navigation-links a')).toHaveLength(4);
   });
 
   it('preserves the requested doctor when redirecting a signed-out visitor', async () => {

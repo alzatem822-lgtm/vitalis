@@ -1,0 +1,258 @@
+// Authentication, appointments and favorite doctor styles.
+.form-field {
+  display: grid;
+  align-content: start;
+  gap: 0.32rem;
+  min-width: 0;
+}
+.form-field label {
+  font-size: 0.93rem;
+  font-weight: 660;
+}
+.form-field small {
+  font-size: 0.83rem;
+  color: var(--muted-text-color);
+}
+.form-field small:empty {
+  display: none;
+}
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  min-height: 46px;
+  border: 1px solid #c9ded1;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--text-color);
+}
+select {
+  appearance: none;
+  padding-right: 2.55rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313765e' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    right 0.75rem center / 1rem no-repeat #fff;
+}
+input[aria-invalid='true'],
+input.ng-invalid.ng-touched {
+  border-color: #cf8b8f;
+}
+input::placeholder {
+  color: #637c71;
+}
+input[type='date'] {
+  max-width: 100%;
+  appearance: none;
+}
+.inline-form {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+.inline-form .button {
+  flex: none;
+}
+.form-page {
+  background: var(--surface-background-color);
+}
+.form-container {
+  max-width: 545px;
+}
+.appointment-form-container {
+  max-width: 640px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.91rem;
+}
+.form-card {
+  padding: clamp(1.15rem, 5vw, 2.45rem);
+  box-shadow: var(--card-shadow);
+}
+.form-card h1 {
+  font-size: clamp(1.9rem, 5.5vw, 2.65rem);
+}
+.form-card h1 + p {
+  margin: 0.65rem 0 1.15rem;
+}
+.form-fields {
+  display: grid;
+  gap: 0.85rem;
+}
+.form-fields > .button {
+  margin-top: 0.35rem;
+}
+.authentication-switch {
+  margin-top: 1.15rem;
+  font-size: 0.92rem;
+}
+.status-message {
+  border-radius: 10px;
+  background: var(--surface-background-color);
+  color: var(--primary-hover-color);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.status-message.validation-error {
+  background: #fff1f1;
+}
+.validation-error,
+.form-field small.validation-error {
+  color: var(--error-color);
+}
+.booking-details {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 0.6rem 0.7rem;
+  margin: 1.15rem 0;
+  padding: 0.85rem;
+  background: var(--surface-background-color);
+  border-radius: 11px;
+}
+.booking-details dt {
+  color: var(--muted-text-color);
+}
+.booking-details dd {
+  margin: 0;
+  font-weight: 650;
+}
+.form-card > .status-message {
+  margin-bottom: 0.85rem;
+}
+.account-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 1rem;
+  align-items: start;
+}
+.account-card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.account-card h2 {
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  margin-bottom: 0.55rem;
+}
+.account-card > .button {
+  margin-block: 0.25rem;
+}
+.appointment-row {
+  border-top: 1px solid var(--border-color);
+  margin-top: 0.85rem;
+  padding-top: 0.8rem;
+}
+.appointment-row p {
+  font-size: 0.91rem;
+  margin: 0.28rem 0 0.6rem;
+}
+.account-card .empty-state-message {
+  margin-top: 0.7rem;
+  color: var(--muted-text-color);
+}
+.account-card .status-message {
+  margin-top: 0.6rem;
+}
+.account-card .text-button {
+  font-size: 0.89rem;
+}
+.appointment-status {
+  display: inline-flex;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  color: #15553d;
+  background: #e3f3eb;
+  font-size: 0.78rem;
+  font-weight: 680;
+}
+.appointment-status.is-cancelled {
+  color: #674d53;
+  background: #f1e7ea;
+}
+.cancellation-confirmation {
+  padding: 0.65rem;
+  margin-top: 0.45rem;
+  border-radius: 10px;
+  background: #faf3f3;
+}
+.favorite-add-form {
+  margin-top: 1rem;
+}
+.favorite-doctor-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+.favorite-doctor-card {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.62rem;
+  padding: 0.52rem;
+  min-height: 69px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-bottom: 0.45rem;
+}
+.favorite-doctor-details strong,
+.favorite-doctor-details a {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.favorite-doctor-details a {
+  font-size: 0.83rem;
+}
+.favorite-doctor-actions {
+  gap: 0.24rem;
+}
+.favorite-doctor-actions .icon-button {
+  width: 40px;
+  min-height: 40px;
+}
+.favorite-drag-handle {
+  color: var(--primary-color);
+  cursor: grab;
+  padding: 0.35rem 0.14rem;
+  touch-action: none;
+}
+.favorite-drag-handle:active {
+  cursor: grabbing;
+}
+.cdk-drag-preview {
+  box-shadow: var(--card-shadow);
+  border-color: #6bb593;
+}
+.cdk-drag-placeholder {
+  opacity: 0.24;
+  background: var(--icon-background-color);
+}
+.cdk-drag-animating,
+.cdk-drop-list-dragging .favorite-doctor-card:not(.cdk-drag-placeholder) {
+  transition: transform 0.2s ease;
+}
+.favorite-order-status {
+  margin-top: 0.58rem;
+  font-size: 0.86rem;
+}
+@media (max-width: 850px) {
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .favorite-doctor-card {
+    grid-template-columns: auto 1fr;
+  }
+  .favorite-doctor-actions {
+    grid-column: 2;
+  }
+}
+@media (max-width: 365px) {
+  .favorite-add-form {
+    flex-wrap: wrap;
+  }
+}
