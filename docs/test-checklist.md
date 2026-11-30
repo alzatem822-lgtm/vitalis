@@ -22,7 +22,7 @@ Each team member should repeat the submission walkthrough with a fresh browser p
 - Actual pointer dragging changed favorite order and reload retained it. Move buttons and booking review work at 360 px. All application routes and the 404 were checked at 360, 768 and 1280 px without horizontal overflow; tablet booking was inspected separately.
 - Browser cookie acceptance, clinic selection, remembered clinic after reload and compatible booking navigation passed. Browser console inspection returned no errors in the exercised flow.
 - Geolocation success, permission denial, unavailable position, timeout and unsupported browser are simulated in automated tests. Contact tests verify manual fallback and late responses. No real-device location grant is claimed by these checks.
-- A fresh remote clone of `release/1.0.1` passed `npm ci`, all 44 tests and `npm run build` on 30 November 2026. The initial production bundle is approximately 335 kB before transfer compression. Production-dependency audit reported zero advisories; the existing development toolchain reports moderate advisories and was not upgraded during this delivery.
+- A fresh remote clone of `release/1.1.0` passed `npm ci`, all 45 tests in 12 files and `npm run build` on 30 November 2026. The initial production bundle is approximately 341 kB before transfer compression. Production-dependency audit reported zero advisories; the existing development toolchain reports moderate advisories and was not upgraded during this delivery.
 
 See [Delivery](delivery.md) for package contents and the human submission steps, and [Study guide](study-guide.md) for individual code explanations and modification exercises.
 
