@@ -13,7 +13,7 @@ The code uses English UI text, identifiers, paths and documentation. Original re
 - Routes were checked at 360, 768 and 1280 px for rendered content and horizontal overflow. The booking review and account controls were visually inspected on mobile; tablet booking was inspected separately.
 - Cookie acceptance, remembered clinic after reload and a compatible booking link were checked in the browser.
 - Geolocation success, permission denial, unavailable position, timeout and unsupported browser are simulated in automated tests. Contact integration tests verify manual fallback and a late location response. These tests do not claim that real-device location permissions were granted.
-- Production build and a clean-clone install/test/build passed for `release/1.0.1`. The result and dependency audit scope are recorded in `test-checklist.md`.
+- Production build and a clean-clone install/test/build passed for `release/1.1.0`. The result and dependency audit scope are recorded in `test-checklist.md`.
 
 ## Git delivery
 
