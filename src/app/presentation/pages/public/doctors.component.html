@@ -1,0 +1,29 @@
+<section class="page-intro">
+  <div class="page-container">
+    <p class="section-label">Our medical team</p>
+    <h1>Find your doctor</h1>
+    <p>Browse our specialists and book a visit at a clinic near you.</p>
+  </div>
+</section>
+<section class="page-section page-container" aria-label="Doctor directory">
+  <div class="doctor-filter">
+    <div class="form-field">
+      <label for="doctor-specialty-filter">Filter by specialty</label>
+      <select id="doctor-specialty-filter" [value]="selected()" (change)="filter($event)">
+        <option value="">All specialties</option>
+        @for (item of specialties; track item.id) {
+          <option [value]="item.id">{{ item.name }}</option>
+        }
+      </select>
+    </div>
+    <p role="status">
+      {{ visibleDoctors().length }}
+      {{ visibleDoctors().length === 1 ? 'doctor' : 'doctors' }} available
+    </p>
+  </div>
+  <div class="three-column-grid">
+    @for (doctor of visibleDoctors(); track doctor.id) {
+      <v-doctor-card [doctor]="doctor" />
+    }
+  </div>
+</section>
