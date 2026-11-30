@@ -17,7 +17,11 @@ Each team member should repeat the submission walkthrough with a fresh browser p
 
 ## Local verification
 
-- Production build and development server completed successfully.
-- Fifteen Vitest checks passed across five files after the authentication review on 30 November 2026. Authentication checks cover registration validation, actual credential verification, duplicate emails, restored sessions, sign-out, damaged storage, storage failures and guarded navigation.
-- Chrome passed the public routes at 360, 768 and 1280 px, the mobile menu, account creation, invalid and valid sign-in, guarded return URLs, persistent bookings, duplicate-slot rejection, cancellation and account isolation.
-- Chrome also passed drag-and-drop reordering, mobile move buttons, cookie accept/read/reset/decline, local newsletter sign-up and simulated geolocation success, denial and timeout.
+- 44 automated tests pass across 11 files. These cover account registration and credentials, session persistence, guards, booking validation and cancellation ownership, duplicate slots, favorite ordering and account isolation, storage failures, cookies and clinic integration.
+- Browser checks on 30 November 2026 passed registration, invalid and valid sign-in, guarded return URLs, session after reload, booking review/confirmation, persistent history, keep/cancel prompts and two-account isolation.
+- Actual pointer dragging changed favorite order and reload retained it. Move buttons and booking review work at 360 px. All application routes and the 404 were checked at 360, 768 and 1280 px without horizontal overflow; tablet booking was inspected separately.
+- Browser cookie acceptance, clinic selection, remembered clinic after reload and compatible booking navigation passed. Browser console inspection returned no errors in the exercised flow.
+- Geolocation success, permission denial, unavailable position, timeout and unsupported browser are simulated in automated tests. Contact tests verify manual fallback and late responses. No real-device location grant is claimed by these checks.
+- Production build succeeds. The release is additionally gated by a fresh-clone install, test run and build; the release PR records those results.
+
+See [Delivery](delivery.md) for package contents and the human submission steps, and [Study guide](study-guide.md) for individual code explanations and modification exercises.
