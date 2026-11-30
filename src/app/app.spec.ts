@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
+import { AuthService } from './core/auth.service';
 
 describe('Vitalis routing', () => {
   beforeEach(() => {
@@ -29,5 +30,28 @@ describe('Vitalis routing', () => {
     expect(router.parseUrl(router.url).queryParamMap.get('returnUrl')).toBe(
       '/appointments/new?doctorId=elina',
     );
+  });
+
+  it('allows an authenticated account and blocks it again after sign-out', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    const auth = TestBed.inject(AuthService);
+    await auth.register({
+      fullName: 'Demo Patient',
+      email: 'patient@example.test',
+      password: 'demo-password',
+    });
+    fixture.detectChanges();
+
+    await router.navigateByUrl('/account');
+    expect(router.url).toBe('/account');
+
+    auth.logout();
+    await router.navigateByUrl('/home');
+    await router.navigateByUrl('/account');
+    expect(
+      router.parseUrl(router.url).root.children['primary'].segments.map((part) => part.path),
+    ).toEqual(['auth', 'login']);
+    expect(router.parseUrl(router.url).queryParamMap.get('returnUrl')).toBe('/account');
   });
 });

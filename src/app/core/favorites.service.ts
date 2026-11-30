@@ -23,8 +23,8 @@ export class FavoritesService {
     return this.forUser(this.records(), this.auth.currentUser()?.id);
   }
   async add(doctorId: string): Promise<void> {
-    if (this.catalog.doctor(doctorId))
-      await this.update((ids) => (ids.includes(doctorId) ? ids : [...ids, doctorId]));
+    if (!this.catalog.doctor(doctorId)) throw new Error('Choose a doctor from the catalog.');
+    await this.update((ids) => (ids.includes(doctorId) ? ids : [...ids, doctorId]));
   }
   remove(doctorId: string): Promise<void> {
     return this.update((ids) => ids.filter((id) => id !== doctorId));
@@ -54,7 +54,7 @@ export class FavoritesService {
   private async update(change: (ids: string[]) => string[]): Promise<void> {
     return locked(KEY, () => {
       const userId = this.auth.currentUser()?.id;
-      if (!userId) return;
+      if (!userId) throw new Error('Sign in to update your favorite doctors.');
       const records = readList(KEY, isFavorite);
       const next = [
         ...records.filter((item) => item.userId !== userId),

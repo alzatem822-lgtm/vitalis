@@ -81,13 +81,23 @@ export class NewAppointment {
   }
 
   reviewBooking(): void {
+    this.error.set('');
+    this.form.markAllAsTouched();
     if (this.form.invalid) return;
     const booking = this.form.getRawValue();
-    if (this.times().includes(booking.time)) this.review.set(booking);
+    if (!this.clinicOptions().some((clinic) => clinic.id === booking.clinicId)) {
+      this.error.set('Choose a clinic where this doctor is available.');
+      return;
+    }
+    if (!this.times().includes(booking.time)) {
+      this.error.set('Choose an available future appointment time.');
+      return;
+    }
+    this.review.set(booking);
   }
 
   async confirm(booking: Booking): Promise<void> {
-    if (this.busy()) return;
+    if (this.busy() || this.confirmed()) return;
     this.busy.set(true);
     this.error.set('');
     try {

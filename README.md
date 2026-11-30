@@ -5,7 +5,7 @@ Vitalis is an English-language Angular frontend for a fictional clinic network i
 ## Team
 
 - Mariana
-- Second team member: add the full name before submission.
+- Santiago Castro Marlés ([Kallst](https://github.com/Kallst))
 
 Use each contributor's own Git identity for their actual contributions. The academic rubric evaluates each team member's commits and individual demonstration.
 
@@ -46,6 +46,8 @@ The production files are written to `dist/vitalis/browser`. A static server shou
 
 See [Rubric requirements](docs/requirements.md), [Acceptance checklist](docs/test-checklist.md) and the [Demo script](docs/demo-script.md).
 
+For code changes and the individual demonstration, use the [Authentication guide](docs/authentication.md), [Appointment guide](docs/appointments.md), [Favorites guide](docs/favorites.md) and [Study guide](docs/study-guide.md). Release acceptance and remaining human delivery steps are listed in [Delivery](docs/delivery.md).
+
 ## Mockups
 
 - [Low-fidelity wireframe in English](docs/mockups/low-fidelity.png)
@@ -53,11 +55,19 @@ See [Rubric requirements](docs/requirements.md), [Acceptance checklist](docs/tes
 - [Navigable high-fidelity prototype in English](docs/mockups/high-fidelity-prototype.html)
 - [Desktop screenshot](docs/mockups/desktop.png) and [mobile screenshot](docs/mockups/mobile.png)
 
-The original Spanish PNG and HTML are included separately in the sibling `vitalis-originals` folder. Photo sources are in [Image credits](docs/image-credits.md).
+The original Spanish PNG and HTML are distributed separately from the English-language source as `vitalis-originals` in the submission package. Attach those originals when submitting so the design can be compared. Photo sources are in [Image credits](docs/image-credits.md).
 
 ## Git workflow
 
-The local repository uses `main`. For team collaboration, use a shared `develop` branch and short-lived `feature/*` or `fix/*` branches. Open PRs against `develop`, review changes and retain individual authorship when merging. The project is ready for a team-owned remote once its owner and visibility are chosen.
+The shared repository is [alzatem822-lgtm/vitalis](https://github.com/alzatem822-lgtm/vitalis). Use `develop` as the integration branch and `main` for verified releases.
+
+- Create each `feature/*` from the latest `develop` and open a PR back to `develop`.
+- Fix a development bug in `fix/*` based on `develop`; fix an unmerged feature in that feature branch.
+- Cut `release/<version>` from verified `develop`. Release fixes branch from and return to that release.
+- Merge the verified release into `main`, create its version tag, then merge the release back into `develop`.
+- A published-version `hotfix/*` starts from `main` and returns to both `main` and `develop`.
+
+The other team member can review each PR after validated integration when the team explicitly agrees to do so. Review approval is recorded only when actually given. Use merge commits to preserve individual commits and authorship. Write short English commit messages such as `feat(auth): validate registration fields`, `fix(auth): restore the saved session` or `docs: explain authentication flow`. Do not rewrite published history.
 
 ## Demo limitations
 
