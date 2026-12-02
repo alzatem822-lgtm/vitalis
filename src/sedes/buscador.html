@@ -1,0 +1,45 @@
+<section class="seccion-buscador" aria-labelledby="titulo-buscador">
+  <div class="encabezado-buscador">
+    <div>
+      <h2 id="titulo-buscador">Sedes de Vitalis en Caldas</h2>
+      <p>Explora nuestras sedes ficticias en Manizales y otros municipios de Caldas.</p>
+    </div>
+    <div class="acciones">
+      <button type="button" (click)="buscarUbicacion()" [disabled]="cargando()">
+        {{ cargando() ? 'Obteniendo tu ubicación…' : 'Usar mi ubicación' }}
+      </button>
+      <button type="button" class="secundario" (click)="mostrarTodasLasSedes()">
+        Ver todas las sedes
+      </button>
+    </div>
+  </div>
+  <p class="estado-ubicacion" role="status">{{ estado() }}</p>
+  <div class="columnas-buscador">
+    <div class="marco-mapa">
+      <div
+        #areaMapa
+        class="mapa-sedes"
+        role="region"
+        aria-label="Mapa de sedes de demostración en Caldas"
+      ></div>
+      <p class="leyenda-mapa">
+        <span class="leyenda-sede" aria-hidden="true"></span> Sede de demostración de Vitalis @if
+        (ubicacionVisible()) { <span class="leyenda-usuario" aria-hidden="true"></span> Tu ubicación
+        <span class="leyenda-linea" aria-hidden="true"></span> Distancia en línea recta }
+      </p>
+    </div>
+    <ol class="resultados-sedes" aria-label="Ubicaciones de las sedes de Vitalis">
+      @for (sede of sedesOrdenadas(); track sede.id) {
+      <li>
+        <button type="button" class="resultado-sede" (click)="mostrarSede(sede.id)">
+          <strong>{{ sede.nombre }}</strong>
+          <span>
+            {{ sede.direccion }} @if (sede.distanciaKm !== null) { · {{ sede.distanciaKm.toFixed(1)
+            }} km }
+          </span>
+        </button>
+      </li>
+      }
+    </ol>
+  </div>
+</section>

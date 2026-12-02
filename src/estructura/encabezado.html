@@ -1,0 +1,45 @@
+<header class="barra-superior">
+  <div class="contenedor contenido-encabezado">
+    <a class="marca" routerLink="/inicio" (click)="cerrarMenu()" aria-label="Inicio de Vitalis">
+      <img src="imagenes/icono.svg" alt="" width="34" height="34" /> Vitalis
+    </a>
+    <button
+      class="boton-menu secundario"
+      type="button"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="menuAbierto"
+      (click)="menuAbierto = !menuAbierto"
+    >
+      ☰ Menú
+    </button>
+    <div
+      class="menu-principal"
+      id="menu-principal"
+      [class.abierto]="menuAbierto"
+      (keydown.escape)="cerrarMenu()"
+    >
+      <nav aria-label="Navegación principal">
+        @for (enlace of enlaces; track enlace.ruta) {
+        <a
+          [routerLink]="enlace.ruta"
+          routerLinkActive="activo"
+          ariaCurrentWhenActive="page"
+          (click)="cerrarMenu()"
+          >{{ enlace.etiqueta }}</a
+        >
+        }
+      </nav>
+      <div class="acciones">
+        @if (datos.usuario()) {
+        <a class="boton secundario" routerLink="/cuenta" (click)="cerrarMenu()">Mi cuenta</a>
+        <button type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+        } @else {
+        <a class="boton secundario" routerLink="/acceso/ingresar" (click)="cerrarMenu()"
+          >Ingresar</a
+        >
+        <a class="boton" routerLink="/acceso/registrarse" (click)="cerrarMenu()">Crear cuenta</a>
+        }
+      </div>
+    </div>
+  </div>
+</header>

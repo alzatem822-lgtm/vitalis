@@ -1,0 +1,23 @@
+<section class="contenedor seccion">
+  <header class="titulo-seccion">
+    <h1>Médicos</h1>
+    <p>Encuentra un especialista y reserva tu próxima consulta.</p>
+  </header>
+  <div class="filtro-especialidad">
+    <label for="filtro-especialidad">Filtrar por especialidad</label>
+    <select
+      id="filtro-especialidad"
+      #seleccion
+      [value]="filtroEspecialidad()"
+      (change)="cambiarFiltro(seleccion.value)"
+    >
+      <option value="">Todas las especialidades</option>
+      @for (especialidad of especialidades; track especialidad.id) {
+      <option [value]="especialidad.id" [selected]="filtroEspecialidad() === especialidad.id">
+        {{ especialidad.nombre }}
+      </option>
+      }
+    </select>
+  </div>
+  <vitalis-medicos [medicos]="medicosFiltrados()" />
+</section>

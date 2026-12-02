@@ -1,0 +1,19 @@
+<vitalis-encabezado />
+<main id="contenido">
+  <router-outlet />
+</main>
+<vitalis-pie-pagina />
+@if (!preferencias.consentimiento()) {
+<aside class="aviso-cookies" aria-label="Preferencias de cookies">
+  <p>
+    <strong>Preferencias de cookies</strong><br />Permite una cookie opcional para recordar tu sede
+    preferida en este dispositivo.
+  </p>
+  <div class="acciones">
+    <button type="button" class="secundario" (click)="preferencias.elegirConsentimiento(false)">
+      Rechazar
+    </button>
+    <button type="button" (click)="preferencias.elegirConsentimiento(true)">Aceptar</button>
+  </div>
+</aside>
+}

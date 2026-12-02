@@ -1,0 +1,91 @@
+<section class="portada">
+  <div class="contenedor dos-columnas contenido-portada">
+    <div>
+      <div aria-live="polite">
+        <p class="subtitulo">{{ diapositiva().etiqueta }}</p>
+        <h1>{{ diapositiva().titulo }} <em>{{ diapositiva().destacado }}</em></h1>
+        <p>{{ diapositiva().descripcion }}</p>
+        <div class="acciones">
+          <a class="boton claro" [routerLink]="diapositiva().rutaActual"
+            >{{ diapositiva().accion }} <span aria-hidden="true">→</span></a
+          >
+          @if (diapositivaActiva() === 0) {
+          <a class="enlace-portada" routerLink="/medicos">Conoce a nuestros médicos</a> }
+        </div>
+      </div>
+      <div class="controles-carrusel" aria-label="Elegir una diapositiva">
+        @for (elemento of diapositivas; track elemento.etiqueta; let indice = $index) {
+        <button
+          type="button"
+          [attr.aria-label]="elemento.etiqueta"
+          [attr.aria-pressed]="diapositivaActiva() === indice"
+          (click)="diapositivaActiva.set(indice)"
+        ></button>
+        }
+      </div>
+    </div>
+    <img
+      class="imagen-destacada"
+      [src]="'imagenes/' + diapositiva().imagen"
+      [alt]="diapositiva().textoAlternativo"
+      fetchpriority="high"
+    />
+  </div>
+</section>
+<section class="seccion">
+  <div class="contenedor">
+    <header class="titulo-seccion">
+      <p class="subtitulo">Nuestras especialidades</p>
+      <h2>Especialidades destacadas</h2>
+      <p>Atención especializada para cada etapa de la vida.</p>
+    </header>
+    <vitalis-especialidades />
+    <div class="centrado">
+      <a class="boton secundario" routerLink="/especialidades">Ver todas las especialidades</a>
+    </div>
+  </div>
+</section>
+<section class="seccion fondo-suave">
+  <div class="contenedor">
+    <vitalis-nosotros
+      ><a class="boton boton-nosotros" routerLink="/nosotros">Conócenos</a></vitalis-nosotros
+    >
+  </div>
+</section>
+<section class="seccion">
+  <div class="contenedor">
+    <header class="titulo-seccion">
+      <p class="subtitulo">Nuestro equipo</p>
+      <h2>Conoce a nuestros médicos</h2>
+      <p>Conoce a los especialistas con quienes puedes reservar en Vitalis.</p>
+    </header>
+    <vitalis-medicos [medicos]="medicos" />
+    <div class="centrado">
+      <a class="boton secundario" routerLink="/medicos">Ver todos los médicos</a>
+    </div>
+  </div>
+</section>
+<section
+  class="seccion fondo-suave sedes-inicio"
+  aria-label="Sedes cercanas y experiencia de un paciente"
+>
+  <div class="contenedor contenido-vertical">
+    <div class="tarjeta">
+      @defer {
+      <vitalis-buscador-sedes />
+      } @placeholder {
+      <div class="espacio-mapa" aria-hidden="true"></div>
+      }
+    </div>
+    <figure class="tarjeta testimonio">
+      <p class="estrellas" aria-label="Cinco de cinco estrellas">★★★★★</p>
+      <blockquote>
+        “Reservé mi cita en minutos y encontré al especialista que necesitaba. El equipo de Vitalis
+        hizo que todo fuera muy sencillo.”
+      </blockquote>
+      <figcaption>
+        <strong>Carlos Emerson</strong><br /><small>Testimonio de demostración</small>
+      </figcaption>
+    </figure>
+  </div>
+</section>

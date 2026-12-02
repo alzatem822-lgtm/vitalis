@@ -1,10 +1,12 @@
 {
-  "name": "vitalis-simple",
+  "name": "vitalis-espanol",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "start": "ng serve",
-    "build": "ng build"
+    "build": "ng build",
+    "iniciar": "ng serve",
+    "compilar": "ng build"
   },
   "dependencies": {
     "@angular/common": "21.2.26",
@@ -23,5 +25,6 @@
     "@angular/compiler-cli": "21.2.26",
     "@types/leaflet": "1.9",
     "typescript": "~5.9.2"
-  }
+  },
+  "description": "Proyecto Angular de Vitalis en español para la sustentación."
 }

@@ -1,0 +1,49 @@
+<section class="contenedor seccion">
+  <form
+    class="tarjeta tarjeta-formulario contenido-vertical"
+    [formGroup]="formulario"
+    (ngSubmit)="iniciarSesion()"
+  >
+    <h1>Ingresar</h1>
+    <div class="campo">
+      <label for="ingreso-correo">Correo electrónico</label>
+      <input
+        id="ingreso-correo"
+        formControlName="correo"
+        type="email"
+        autocomplete="username"
+        required
+        aria-describedby="error-ingreso-correo"
+      />
+      <small class="mensaje-error" id="error-ingreso-correo">
+        @if (formulario.controls.correo.touched && formulario.controls.correo.invalid) { Escribe un
+        correo electrónico válido. }
+      </small>
+    </div>
+    <div class="campo">
+      <label for="ingreso-contrasena">Contraseña</label>
+      <input
+        id="ingreso-contrasena"
+        formControlName="contrasena"
+        type="password"
+        autocomplete="current-password"
+        required
+        aria-describedby="error-ingreso-contrasena"
+      />
+      <small class="mensaje-error" id="error-ingreso-contrasena">
+        @if (formulario.controls.contrasena.touched && formulario.controls.contrasena.invalid) {
+        Escribe tu contraseña. }
+      </small>
+    </div>
+    @if (mensajeError()) {
+    <p class="mensaje-error" role="alert">{{ mensajeError() }}</p>
+    }
+    <button type="submit" [disabled]="formulario.invalid || cargando()">
+      {{ cargando() ? 'Ingresando…' : 'Ingresar' }}
+    </button>
+    <p>
+      ¿Aún no tienes una cuenta?
+      <a routerLink="/acceso/registrarse" [queryParams]="{ regresarA }">Crear una cuenta</a>
+    </p>
+  </form>
+</section>

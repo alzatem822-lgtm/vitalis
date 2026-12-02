@@ -1,0 +1,96 @@
+<section class="contenedor seccion">
+  @if (reservaConfirmada(); as datosCita) {
+  <article class="tarjeta tarjeta-formulario contenido-vertical">
+    <p class="subtitulo">Cita guardada</p>
+    <h1>Reserva confirmada</h1>
+    <p>{{ nombreMedico(datosCita.medicoId) }} · {{ nombreSede(datosCita.sedeId) }}</p>
+    <p>{{ datosCita.fecha }} a las {{ datosCita.hora }}</p>
+    <a class="boton" routerLink="/cuenta">Ver mis citas</a>
+  </article>
+  } @else if (resumenReserva(); as datosCita) {
+  <article class="tarjeta tarjeta-formulario contenido-vertical">
+    <h1>Revisa tu cita</h1>
+    <dl class="resumen">
+      <dt>Médico</dt>
+      <dd>{{ nombreMedico(datosCita.medicoId) }}</dd>
+      <dt>Sede</dt>
+      <dd>{{ nombreSede(datosCita.sedeId) }}</dd>
+      <dt>Fecha y hora</dt>
+      <dd>{{ datosCita.fecha }} a las {{ datosCita.hora }}</dd>
+    </dl>
+    <div class="acciones">
+      <button type="button" class="secundario" (click)="resumenReserva.set(null)">
+        Editar datos
+      </button>
+      <button type="button" (click)="confirmar(datosCita)">Confirmar cita</button>
+    </div>
+  </article>
+  } @else {
+  <form
+    class="tarjeta tarjeta-formulario contenido-vertical"
+    [formGroup]="formulario"
+    (ngSubmit)="revisarReserva()"
+  >
+    <h1>Reservar una cita</h1>
+    <div class="campo">
+      <label for="reserva-medico">Médico</label>
+      <select
+        id="reserva-medico"
+        formControlName="medicoId"
+        #seleccionMedico
+        (change)="cambiarMedico(seleccionMedico.value)"
+        required
+      >
+        <option value="">Elige un médico</option>
+        @for (medico of medicos; track medico.id) {
+        <option [value]="medico.id">{{ medico.nombreCompleto }} · {{ medico.especialidad }}</option>
+        }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="reserva-sede">Sede</label>
+      <select id="reserva-sede" formControlName="sedeId" required>
+        <option value="">Elige una sede</option>
+        @for (sede of sedesDisponibles(); track sede.id) {
+        <option [value]="sede.id">{{ sede.nombre }}</option>
+        }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="reserva-fecha">Fecha</label>
+      <input
+        id="reserva-fecha"
+        type="date"
+        formControlName="fecha"
+        [min]="hoy"
+        (change)="formulario.controls.hora.reset()"
+        required
+      />
+      @if (formulario.controls.fecha.value && formulario.controls.fecha.value < hoy) {
+      <small class="mensaje-error">Elige hoy o una fecha posterior.</small> }
+    </div>
+    <div class="campo">
+      <label for="reserva-hora">Hora</label>
+      <select id="reserva-hora" formControlName="hora" required>
+        <option value="">Elige un horario</option>
+        @for (hora of horariosDisponibles(); track hora) {
+        <option [value]="hora">{{ hora }}</option>
+        }
+      </select>
+      @if (formulario.controls.fecha.value >= hoy && formulario.controls.medicoId.value &&
+      !horariosDisponibles().length) {
+      <small>No hay horarios disponibles para esta fecha. Elige otro día.</small>
+      }
+    </div>
+    @if (mensajeError()) {
+    <p class="mensaje-error" role="alert">{{ mensajeError() }}</p>
+    }
+    <button
+      type="submit"
+      [disabled]="formulario.invalid || !horariosDisponibles().includes(formulario.controls.hora.value)"
+    >
+      Revisar cita
+    </button>
+  </form>
+  }
+</section>

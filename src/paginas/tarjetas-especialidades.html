@@ -1,0 +1,15 @@
+<div class="cuadricula cuatro-columnas">
+  @for (especialidad of especialidades; track especialidad.id) {
+  <article class="tarjeta especialidad">
+    <span class="icono" aria-hidden="true">{{ especialidad.icono }}</span>
+    <h3>{{ especialidad.nombre }}</h3>
+    <p>{{ especialidad.descripcion }}</p>
+    <a
+      routerLink="/medicos"
+      [queryParams]="{ especialidadId: especialidad.id }"
+      [attr.aria-label]="'Buscar un médico de ' + especialidad.nombre"
+      >Buscar un médico <span aria-hidden="true">→</span></a
+    >
+  </article>
+  }
+</div>

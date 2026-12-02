@@ -1,0 +1,81 @@
+<section class="contenedor seccion">
+  <form
+    class="tarjeta tarjeta-formulario contenido-vertical"
+    [formGroup]="formulario"
+    (ngSubmit)="registrarUsuario()"
+  >
+    <h1>Crear una cuenta</h1>
+    <p>Usa datos ficticios en esta demostración.</p>
+    <div class="campo">
+      <label for="nombre-completo">Nombre completo</label>
+      <input
+        id="nombre-completo"
+        formControlName="nombreCompleto"
+        autocomplete="name"
+        required
+        aria-describedby="error-nombre"
+      />
+      <small class="mensaje-error" id="error-nombre">
+        @if (formulario.controls.nombreCompleto.touched &&
+        formulario.controls.nombreCompleto.invalid) { Escribe tu nombre completo. }
+      </small>
+    </div>
+    <div class="campo">
+      <label for="registro-correo">Correo electrónico</label>
+      <input
+        id="registro-correo"
+        formControlName="correo"
+        type="email"
+        autocomplete="username"
+        required
+        aria-describedby="error-correo"
+      />
+      <small class="mensaje-error" id="error-correo">
+        @if (formulario.controls.correo.touched && formulario.controls.correo.invalid) { Escribe un
+        correo electrónico válido. }
+      </small>
+    </div>
+    <div class="campo">
+      <label for="registro-contrasena">Contraseña</label>
+      <input
+        id="registro-contrasena"
+        formControlName="contrasena"
+        type="password"
+        autocomplete="new-password"
+        required
+        aria-describedby="error-contrasena"
+      />
+      <small
+        id="error-contrasena"
+        [class.mensaje-error]="formulario.controls.contrasena.touched && formulario.controls.contrasena.invalid"
+        >Usa al menos ocho caracteres.</small
+      >
+    </div>
+    <div class="campo">
+      <label for="confirmar-contrasena">Confirmar contraseña</label>
+      <input
+        id="confirmar-contrasena"
+        formControlName="confirmar"
+        type="password"
+        autocomplete="new-password"
+        required
+        aria-describedby="error-confirmacion"
+      />
+      <small class="mensaje-error" id="error-confirmacion">
+        @if (formulario.controls.confirmar.touched) { @if
+        (formulario.controls.confirmar.hasError('required')) { Confirma tu contraseña. } @else if
+        (formulario.hasError('contrasenasDistintas')) { Las contraseñas deben coincidir. } }
+      </small>
+    </div>
+    @if (mensajeError()) {
+    <p class="mensaje-error" role="alert">{{ mensajeError() }}</p>
+    }
+    <button type="submit" [disabled]="formulario.invalid || cargando()">
+      {{ cargando() ? 'Creando cuenta…' : 'Crear cuenta' }}
+    </button>
+    <p>
+      ¿Ya tienes una cuenta?
+      <a routerLink="/acceso/ingresar" [queryParams]="{ regresarA }">Ingresar</a>
+    </p>
+  </form>
+</section>

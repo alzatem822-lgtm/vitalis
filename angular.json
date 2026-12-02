@@ -1,7 +1,9 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
-  "cli": { "analytics": false },
+  "cli": {
+    "analytics": false
+  },
   "projects": {
     "vitalis": {
       "projectType": "application",
@@ -11,21 +13,32 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "browser": "src/main.ts",
+            "browser": "src/principal.ts",
             "index": "src/index.html",
             "tsConfig": "tsconfig.json",
             "extractLicenses": false,
             "allowedCommonJsDependencies": ["leaflet"],
-            "assets": [{ "glob": "*", "input": "images", "output": "images" }],
-            "styles": ["node_modules/leaflet/dist/leaflet.css", "src/styles.css"]
+            "assets": [
+              {
+                "glob": "*",
+                "input": "imagenes",
+                "output": "imagenes"
+              }
+            ],
+            "styles": ["node_modules/leaflet/dist/leaflet.css", "src/estilos.css"]
           },
           "configurations": {
-            "development": { "optimization": false, "sourceMap": true }
+            "desarrollo": {
+              "optimization": false,
+              "sourceMap": true
+            }
           }
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": { "buildTarget": "vitalis:build:development" }
+          "options": {
+            "buildTarget": "vitalis:build:desarrollo"
+          }
         }
       }
     }

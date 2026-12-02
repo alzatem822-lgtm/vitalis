@@ -1,0 +1,119 @@
+<section class="contenedor seccion cuenta">
+  <header class="titulo-seccion">
+    <p class="subtitulo">Mi cuenta</p>
+    <h1>Hola, {{ datos.usuario()?.nombreCompleto }}</h1>
+    <p>{{ datos.usuario()?.correo }}</p>
+  </header>
+  <div class="columnas-cuenta">
+    <section class="tarjeta contenido-vertical">
+      <h2>Mis citas</h2>
+      @for (cita of citas(); track cita.id) {
+      <article class="fila-lista">
+        <div>
+          <h3>{{ nombreMedico(cita.medicoId) }}</h3>
+          <p>{{ nombreSede(cita.sedeId) }} · {{ cita.fecha }} a las {{ cita.hora }}</p>
+          <span class="estado-cita" [class.cancelada]="cita.estado === 'cancelada'">
+            {{ cita.estado === 'confirmada' ? 'Confirmada' : 'Cancelada' }}
+          </span>
+        </div>
+        @if (cita.estado === 'confirmada') { @if (citaPorCancelar() === cita.id) {
+        <div>
+          <p>¿Deseas cancelar esta cita?</p>
+          <div class="acciones">
+            <button type="button" class="secundario" (click)="citaPorCancelar.set(null)">
+              Conservar
+            </button>
+            <button type="button" (click)="cancelarCita(cita.id)">Sí, cancelar</button>
+          </div>
+        </div>
+        } @else {
+        <button type="button" class="secundario" (click)="citaPorCancelar.set(cita.id)">
+          Cancelar cita
+        </button>
+        } }
+      </article>
+      } @empty {
+      <p>Aún no tienes citas.</p>
+      }
+      <a class="boton" routerLink="/citas/reservar">Reservar una cita</a>
+    </section>
+    <section class="tarjeta contenido-vertical">
+      <h2>Médicos favoritos</h2>
+      @if (medicosPorAgregar().length) {
+      <div class="campo">
+        <label for="medico-favorito">Agregar un médico</label>
+        <select
+          id="medico-favorito"
+          #seleccionMedico
+          (change)="agregarFavorito(seleccionMedico.value); seleccionMedico.value = ''"
+        >
+          <option value="">Elige un médico</option>
+          @for (medico of medicosPorAgregar(); track medico.id) {
+          <option [value]="medico.id">{{ medico.nombreCompleto }}</option>
+          }
+        </select>
+      </div>
+      } @if (medicosFavoritos().length) {
+      <p>Arrastra un médico a otra posición o usa los botones para moverlo.</p>
+      <ol class="lista-favoritos">
+        @for (medico of medicosFavoritos(); track medico.id; let indice = $index; let primero =
+        $first; let ultimo = $last) {
+        <li
+          class="fila-lista"
+          draggable="true"
+          [class.arrastrando]="indiceArrastrado() === indice"
+          [class.destino-arrastre]="indiceDestino() === indice && indiceArrastrado() !== indice"
+          (dragstart)="iniciarArrastre($event, indice)"
+          (dragover)="marcarDestino($event, indice)"
+          (drop)="soltarMedico($event, indice)"
+          (dragend)="terminarArrastre()"
+        >
+          <div>
+            <span aria-hidden="true">⠿ </span><strong>{{ medico.nombreCompleto }}</strong>
+            <p>{{ medico.especialidad }}</p>
+            <a
+              routerLink="/citas/reservar"
+              [queryParams]="{ medicoId: medico.id }"
+              [attr.aria-label]="'Reservar con ' + medico.nombreCompleto"
+              >Reservar cita</a
+            >
+          </div>
+          <div class="acciones botones-orden">
+            <button
+              type="button"
+              class="secundario"
+              [disabled]="primero"
+              [attr.aria-label]="'Mover a ' + medico.nombreCompleto + ' hacia arriba'"
+              (click)="moverFavorito(indice, indice - 1)"
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              class="secundario"
+              [disabled]="ultimo"
+              [attr.aria-label]="'Mover a ' + medico.nombreCompleto + ' hacia abajo'"
+              (click)="moverFavorito(indice, indice + 1)"
+            >
+              ↓
+            </button>
+            <button
+              type="button"
+              class="secundario"
+              [attr.aria-label]="'Quitar a ' + medico.nombreCompleto"
+              (click)="quitarFavorito(medico.id)"
+            >
+              ×
+            </button>
+          </div>
+        </li>
+        }
+      </ol>
+      } @else {
+      <p>Pulsa el corazón de un médico para guardarlo aquí.</p>
+      }
+      <p class="solo-lectores" role="status">{{ mensajeFavoritos() }}</p>
+      <a class="boton secundario" routerLink="/medicos">Ver médicos</a>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+<footer class="pie-pagina">
+  <div class="contenedor">
+    <div class="columnas-pie">
+      <section>
+        <a class="marca" routerLink="/inicio"
+          ><img src="imagenes/icono.svg" alt="" width="34" height="34" /> Vitalis</a
+        >
+        <p>Encuentra un especialista, elige una sede y reserva la atención que necesitas.</p>
+      </section>
+      <nav aria-label="Navegación del pie de página">
+        <h2>Explora</h2>
+        @for (enlace of enlaces; track enlace.ruta) {
+        <a [routerLink]="enlace.ruta">{{ enlace.etiqueta }}</a> }
+      </nav>
+      <section>
+        <h2>Boletín</h2>
+        <form class="boletin" (ngSubmit)="suscribirse()">
+          <label for="boletin-correo">Tu correo electrónico</label>
+          <div>
+            <input
+              id="boletin-correo"
+              name="correoBoletin"
+              type="email"
+              autocomplete="email"
+              required
+              email
+              [(ngModel)]="correo"
+              #formularioBoletin="ngModel"
+              placeholder="tu@ejemplo.com"
+            />
+            <button type="submit" [disabled]="formularioBoletin.invalid">Suscribirme</button>
+          </div>
+        </form>
+        <p role="status">{{ mensaje() }}</p>
+      </section>
+    </div>
+    <div class="pie-inferior">
+      <small>© 2026 Vitalis · Proyecto académico</small>
+      <button class="boton-enlace" type="button" (click)="preferencias.restablecerPreferencias()">
+        Restablecer preferencias de cookies
+      </button>
+    </div>
+  </div>
+</footer>

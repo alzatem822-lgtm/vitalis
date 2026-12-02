@@ -1,0 +1,31 @@
+<div class="cuadricula tres-columnas">
+  @for (medico of medicos(); track medico.id) {
+  <article class="tarjeta medico">
+    <img [src]="'imagenes/' + medico.id + '.jpg'" [alt]="medico.nombreCompleto" loading="lazy" />
+    <div class="datos-medico">
+      <h3>{{ medico.nombreCompleto }}</h3>
+      <p>{{ medico.especialidad }}</p>
+      <div class="acciones">
+        <a
+          class="boton secundario"
+          routerLink="/citas/reservar"
+          [queryParams]="{ medicoId: medico.id }"
+          [attr.aria-label]="'Reservar con ' + medico.nombreCompleto"
+          >Reservar cita</a
+        >
+        @if (datos.usuario()) {
+        <button
+          class="secundario favorito"
+          type="button"
+          [attr.aria-pressed]="favoritos().includes(medico.id)"
+            [attr.aria-label]="'Marcar como favorito a ' + medico.nombreCompleto"
+          (click)="cambiarFavorito(medico.id)"
+        >
+          {{ favoritos().includes(medico.id) ? '♥' : '♡' }}
+        </button>
+        }
+      </div>
+    </div>
+  </article>
+  }
+</div>

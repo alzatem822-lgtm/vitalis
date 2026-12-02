@@ -1,0 +1,53 @@
+<section class="contenedor seccion">
+  <header class="titulo-seccion">
+    <h1>Contacto</h1>
+    <p>Encuentra una sede de demostración de Vitalis en Caldas y reserva tu cita.</p>
+  </header>
+
+  <vitalis-buscador-sedes />
+
+  <section class="sedes-demostracion" aria-labelledby="titulo-sedes">
+    <div class="tarjeta contenido-vertical">
+      <h2 id="titulo-sedes">Sedes de demostración de Vitalis</h2>
+      <label for="sede-seleccionada">Elige una sede de Vitalis</label>
+      <select
+        id="sede-seleccionada"
+        #seleccion
+        [value]="sedeSeleccionada()?.id ?? ''"
+        (change)="seleccionarSede(seleccion.value)"
+      >
+        <option value="" [selected]="!sedeSeleccionada()">Elige una sede</option>
+        @for (sede of sedes; track sede.id) {
+        <option [value]="sede.id" [selected]="sedeSeleccionada()?.id === sede.id">
+          {{ sede.nombre }}
+        </option>
+        }
+      </select>
+      @if (sedeSeleccionada(); as sede) {
+      <p role="status">
+        <strong>Sede seleccionada</strong><br />{{ sede.nombre }} · {{ sede.direccion }}
+      </p>
+      <a class="boton secundario" routerLink="/citas/reservar" [queryParams]="{ sedeId: sede.id }"
+        >Reservar en esta sede</a
+      >
+      }
+    </div>
+    <div class="cuadricula tres-columnas lista-sedes">
+      @for (sede of sedes; track sede.id) {
+      <article class="tarjeta">
+        <h3>{{ sede.nombre }}</h3>
+        <p>{{ sede.direccion }}</p>
+        <button
+          class="secundario"
+          type="button"
+          (click)="seleccionarSede(sede.id)"
+          [attr.aria-pressed]="sedeSeleccionada()?.id === sede.id"
+          [attr.aria-label]="'Seleccionar ' + sede.nombre"
+        >
+          Seleccionar sede
+        </button>
+      </article>
+      }
+    </div>
+  </section>
+</section>
