@@ -49,7 +49,7 @@ The local `simplified` branch starts from the original Vitalis history, includin
 
 ## Image credits
 
-Portraits are stock images used to illustrate fictional profiles. The schematic map was created for the project.
+Portraits are stock images used to illustrate fictional profiles.
 
 | Asset         | Source                                                  |
 | ------------- | ------------------------------------------------------- |
