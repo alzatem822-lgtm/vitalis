@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { Cookies, DemoStore } from './store';
+import { Cookies, DemoStore } from '../shared/store';
 
 const links = [
   { label: 'Specialties', path: '/specialties' },

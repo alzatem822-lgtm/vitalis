@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { DemoStore } from './store';
+import { DemoStore } from '../shared/store';
 
 class AuthPage {
   protected readonly forms = inject(FormBuilder).nonNullable;

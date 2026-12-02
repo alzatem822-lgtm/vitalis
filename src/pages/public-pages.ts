@@ -1,8 +1,8 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Doctor, doctors, specialties, Specialty } from './catalog';
-import { DemoStore } from './store';
-import { NearbySearch } from './nearby';
+import { Doctor, doctors, specialties, Specialty } from '../shared/catalog';
+import { DemoStore } from '../shared/store';
+import { NearbySearch } from '../clinics/nearby';
 
 @Component({
   selector: 'vitalis-specialties',

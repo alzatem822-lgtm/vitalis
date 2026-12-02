@@ -20,20 +20,28 @@ Open [http://localhost:4200](http://localhost:4200). To compile for production, 
 
 ## Where the code lives
 
-All application code lives directly in `src/`. There is one shared `styles.css`. HTML files sit beside the Angular components that use them. `images/` holds local media and `mockups/` holds the design references.
+Angular starts in `src/main.ts`. Routes and shared styles are in `src/routes.ts` and `src/styles.css`. HTML templates sit beside the components that use them.
+
+- `src/pages/` holds the home page, specialties, About and doctors.
+- `src/layout/` holds the header, footer and app layout.
+- `src/clinics/` holds Contact and the clinic map.
+- `src/account/` holds registration, sign-in, bookings and the account.
+- `src/shared/` holds the catalog and shared services.
+
+`images/` holds local media and `mockups/` holds the design references.
 
 | Requirement | Where to find it | How to try it |
 | --- | --- | --- |
-| Match the mockup | `/home`, `home.html`, `styles.css` | Compare the hero, departments, team, clinics and footer with the original. |
-| Four menus and routing | `routes.ts`, `layout.ts`, `public-pages.ts` | Open Specialties, About us, Doctors and Contact. Check the active link and visit a made-up URL. |
-| Registration | `/auth/register`, `auth.ts` | Try invalid email, short password and a mismatch, then create a fictional account. |
-| Login and session | `/auth/login`, `auth.ts`, `store.ts`, `routes.ts` | Open `/account` signed out. Try an incorrect password, sign in, reload, then sign out. |
+| Match the mockup | `/home`, `pages/home.html`, `styles.css` | Compare the hero, departments, team, clinics and footer with the original. |
+| Four menus and routing | `routes.ts`, `layout/layout.ts`, `pages/public-pages.ts` | Open Specialties, About us, Doctors and Contact. Check the active link and visit a made-up URL. |
+| Registration | `/auth/register`, `account/auth.ts` | Try invalid email, short password and a mismatch, then create a fictional account. |
+| Login and session | `/auth/login`, `account/auth.ts`, `shared/store.ts`, `routes.ts` | Open `/account` signed out. Try an incorrect password, sign in, reload, then sign out. |
 | Frontend practices | `src/` | Find typed models, Angular services, reusable components, lazy-loaded private screens, shared CSS variables and accessible labels. |
-| Cookies | `Cookies` in `store.ts`, Contact and footer | Accept, choose a clinic, reload, then reset cookie preferences. Decline and choose again to test the temporary selection. |
-| Geolocation | `/home`, `/contact`, `ClinicLocation` in `store.ts` | Use **Use my location**, grant or deny permission, then select a demo clinic to open its map marker. |
-| Responsive layout | `styles.css`, `header.html` | Check the site at 360, 768 and 1280 pixels and open the mobile menu. |
-| Drag and drop | `/account`, `account.ts` | Add two favorite doctors. Drag one, then use the arrow buttons. Reload to confirm the order persists. |
-| Appointments | `/appointments/new`, `/account`, `account.ts` | Book from a doctor card, review the details, confirm, then cancel through My account. |
+| Cookies | `Cookies` in `shared/store.ts`, Contact and footer | Accept, choose a clinic, reload, then reset cookie preferences. Decline and choose again to test the temporary selection. |
+| Geolocation | `/home`, `/contact`, `ClinicLocation` in `shared/store.ts` | Use **Use my location**, grant or deny permission, then select a demo clinic to open its map marker. |
+| Responsive layout | `styles.css`, `layout/header.html` | Check the site at 360, 768 and 1280 pixels and open the mobile menu. |
+| Drag and drop | `/account`, `account/account.ts` | Add two favorite doctors. Drag one, then use the arrow buttons. Reload to confirm the order persists. |
+| Appointments | `/appointments/new`, `/account`, `account/account.ts` | Book from a doctor card, review the details, confirm, then cancel through My account. |
 
 ## Git history
 

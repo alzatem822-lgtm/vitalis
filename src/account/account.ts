@@ -1,8 +1,8 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { clinicName, clinics, doctors } from './catalog';
-import { Cookies, DemoStore, Slot, localDate, times } from './store';
+import { clinicName, clinics, doctors } from '../shared/catalog';
+import { Cookies, DemoStore, Slot, localDate, times } from '../shared/store';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],

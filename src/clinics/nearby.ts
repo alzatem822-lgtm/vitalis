@@ -1,8 +1,8 @@
 import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { divIcon, latLng, latLngBounds, map, Map as LeafletMap, marker, Marker, tileLayer } from 'leaflet';
 import { RouterLink } from '@angular/router';
-import { clinics } from './catalog';
-import { ClinicLocation, Cookies } from './store';
+import { clinics } from '../shared/catalog';
+import { ClinicLocation, Cookies } from '../shared/store';
 
 const clinicBounds = latLngBounds(clinics.map(clinic => latLng(clinic.latitude, clinic.longitude)));
 const caldasArea = clinicBounds.pad(0.25);
