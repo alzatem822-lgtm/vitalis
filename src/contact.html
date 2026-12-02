@@ -1,12 +1,12 @@
 <section class="wrap section">
-  <header class="section-title"><h1>Contact</h1><p>Find healthcare facilities near you or choose a Vitalis demo clinic.</p></header>
+  <header class="section-title"><h1>Contact</h1><p>Find and book a Vitalis demo clinic in Caldas.</p></header>
 
   <vitalis-nearby-search />
 
   <section class="demo-clinics" aria-labelledby="demo-clinics-title">
     <div class="card stack">
       <h2 id="demo-clinics-title">Vitalis demo clinics</h2>
-      <label for="clinic-choice">Choose a Vitalis clinic in Bogotá</label>
+      <label for="clinic-choice">Choose a Vitalis clinic</label>
       <select id="clinic-choice" #choice [value]="selected()?.id ?? ''" (change)="select(choice.value)">
         <option value="" [selected]="!selected()">Choose a clinic</option>
         @for (clinic of clinics; track clinic.id) {

@@ -46,8 +46,8 @@ export class HomePage {
       alt: 'Members of the medical team', route: '/doctors', action: 'Explore our doctors',
       description: 'Explore our doctors by specialty and find the right fit for your next visit.' },
     { title: 'Find a clinic', accent: 'near you.', label: 'Care near you', image: 'olivia.jpg',
-      alt: 'A Vitalis specialist', route: '/contact', action: 'Find nearby clinics',
-      description: 'Use your location to find nearby clinics and hospitals.' },
+      alt: 'A Vitalis specialist', route: '/contact', action: 'Explore clinics in Caldas',
+      description: 'Explore our demo clinics in Caldas and use your location to see the distance to each one.' },
   ];
   readonly selected = signal(0);
   readonly slide = computed(() => this.slides[this.selected()]);

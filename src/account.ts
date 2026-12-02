@@ -1,8 +1,7 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { clinics, doctors } from './catalog';
+import { clinicName, clinics, doctors } from './catalog';
 import { Cookies, DemoStore, Slot, localDate, times } from './store';
 
 @Component({
@@ -24,7 +23,7 @@ export class BookingPage {
     date: ['', Validators.required],
     time: ['', Validators.required],
   });
-  private readonly fields = toSignal(this.form.valueChanges, { initialValue: this.form.value });
+  private readonly fields = signal(this.form.value);
   readonly availableClinics = computed(() => {
     const doctor = doctors.find(item => item.id === this.fields().doctorId);
     return clinics.filter(clinic => doctor?.clinicIds.includes(clinic.id));
@@ -39,7 +38,12 @@ export class BookingPage {
   readonly booked = signal<Slot | null>(null);
   readonly error = signal('');
   doctorName = (id: string) => doctors.find(doctor => doctor.id === id)?.fullName;
-  clinicName = (id: string) => clinics.find(clinic => clinic.id === id)?.name;
+  readonly clinicName = clinicName;
+
+  constructor() {
+    const changes = this.form.valueChanges.subscribe(value => this.fields.set(value));
+    inject(DestroyRef).onDestroy(() => changes.unsubscribe());
+  }
 
   changeDoctor(doctorId: string) {
     const doctor = doctors.find(item => item.id === doctorId);
@@ -77,7 +81,7 @@ export class AccountPage {
   readonly feedback = signal('');
   readonly cancelId = signal<string | null>(null);
   doctorName = (id: string) => doctors.find(doctor => doctor.id === id)?.fullName;
-  clinicName = (id: string) => clinics.find(clinic => clinic.id === id)?.name;
+  readonly clinicName = clinicName;
 
   cancel(id: string) {
     this.store.cancel(id);

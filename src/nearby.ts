@@ -1,163 +1,98 @@
-import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, Injectable, input, signal, viewChild } from '@angular/core';
-import { divIcon, latLng, latLngBounds, layerGroup, map, Map as LeafletMap, marker, Marker, tileLayer } from 'leaflet';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { divIcon, latLng, latLngBounds, map, Map as LeafletMap, marker, Marker, tileLayer } from 'leaflet';
 import { RouterLink } from '@angular/router';
 import { clinics } from './catalog';
-import { ClinicLocation, Cookies, Coordinates } from './store';
+import { ClinicLocation, Cookies } from './store';
 
-export const searchRadiusKm = 5;
-const overpassUrl = 'https://overpass.nextgis.com/api/interpreter';
-const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-
-export interface NearbyPlace extends Coordinates {
-  id: string;
-  name: string;
-  kind: 'Clinic' | 'Hospital';
-  distanceKm: number;
-}
-
-interface OsmElement {
-  type: 'node' | 'way' | 'relation';
-  id: number;
-  lat?: number;
-  lon?: number;
-  center?: { lat: number; lon: number };
-  tags?: { name?: string; amenity?: string; healthcare?: string; 'name:en'?: string };
-}
-
-@Injectable({ providedIn: 'root' })
-export class NearbyClinics {
-  async find(position: Coordinates): Promise<NearbyPlace[]> {
-    // Use a rounded search center and then measure from the actual position locally.
-    const area = 'around:6000,' + position.latitude.toFixed(2) + ',' + position.longitude.toFixed(2);
-    const query = '[out:json][timeout:12];(' +
-      'nwr["amenity"~"^(clinic|hospital)$"](' + area + ');' +
-      'nwr["healthcare"~"^(clinic|hospital)$"](' + area + ');' +
-      ');out center;';
-    try {
-      const url = overpassUrl + '?' + new URLSearchParams({ data: query });
-      const response = await fetch(url, { signal: AbortSignal.timeout(18000) });
-      if (!response.ok) throw new Error('Search failed');
-
-      const data: { elements?: OsmElement[]; remark?: string } = await response.json();
-      if (!Array.isArray(data.elements) || data.remark) throw new Error('Incomplete results');
-
-      const origin = latLng(position.latitude, position.longitude);
-      return data.elements.flatMap((element): NearbyPlace[] => {
-        const latitude = element.lat ?? element.center?.lat;
-        const longitude = element.lon ?? element.center?.lon;
-        if (typeof latitude !== 'number' || typeof longitude !== 'number') return [];
-
-        const distanceKm = origin.distanceTo([latitude, longitude]) / 1000;
-        if (distanceKm > searchRadiusKm) return [];
-
-        const tags = element.tags;
-        const kind = tags?.amenity === 'hospital' || tags?.healthcare === 'hospital' ? 'Hospital' : 'Clinic';
-        return [{
-          id: element.type + '/' + element.id,
-          name: tags?.['name:en']?.trim() || tags?.name?.trim() || 'Unnamed ' + kind.toLowerCase(),
-          kind, latitude, longitude, distanceKm,
-        }];
-      }).sort((a, b) => a.distanceKm - b.distanceKm);
-    } catch {
-      throw new Error('The clinic search is temporarily unavailable. Please try again.');
-    }
-  }
-}
+const clinicBounds = latLngBounds(clinics.map(clinic => latLng(clinic.latitude, clinic.longitude)));
+const caldasArea = clinicBounds.pad(0.25);
 
 @Component({
-  selector: 'vitalis-nearby-map',
-  template: '<div #mapCanvas class="nearby-map" role="region" aria-label="Map of nearby clinics and hospitals"></div>',
+  selector: 'vitalis-nearby-search',
+  templateUrl: './nearby-search.html',
 })
-export class NearbyMap {
-  readonly position = input.required<Coordinates>();
-  readonly places = input.required<NearbyPlace[]>();
+export class NearbySearch {
+  private readonly location = inject(ClinicLocation);
   private readonly canvas = viewChild.required<ElementRef<HTMLDivElement>>('mapCanvas');
-  private readonly instance = signal<LeafletMap | null>(null);
-  private readonly pins = layerGroup();
   private readonly clinicMarkers = new Map<string, Marker>();
+  private instance?: LeafletMap;
+  private userMarker?: Marker;
+  private readonly origin = signal<ReturnType<typeof latLng> | null>(null);
+  readonly busy = signal(false);
+  readonly status = signal('');
+  readonly locationOnMap = computed(() => {
+    const origin = this.origin();
+    return origin ? caldasArea.contains(origin) : false;
+  });
+  readonly places = computed(() => {
+    const origin = this.origin();
+    const places = clinics.map(clinic => ({
+      ...clinic,
+      distanceKm: origin ? origin.distanceTo([clinic.latitude, clinic.longitude]) / 1000 : null,
+    }));
+    return origin ? places.sort((a, b) => (a.distanceKm ?? 0) - (b.distanceKm ?? 0)) : places;
+  });
 
   constructor() {
     afterNextRender(() => {
-      const position = this.position();
-      const instance = map(this.canvas().nativeElement, { scrollWheelZoom: false, zoomAnimation: false })
-        .setView([position.latitude, position.longitude], 14);
-      tileLayer(tileUrl, {
+      const instance = map(this.canvas().nativeElement, { scrollWheelZoom: false, zoomAnimation: false });
+      this.instance = instance;
+      this.resetMap();
+
+      tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(instance);
-      this.pins.addTo(instance);
-      this.instance.set(instance);
+
+      const icon = divIcon({ className: 'nearby-clinic-pin', iconSize: [18, 18] });
+      for (const clinic of clinics) {
+        const label = document.createElement('span');
+        label.textContent = clinic.name + ' · Demo clinic · ' + clinic.address;
+        const pin = marker([clinic.latitude, clinic.longitude], { icon, title: clinic.name })
+          .bindPopup(label).addTo(instance);
+        this.clinicMarkers.set(clinic.id, pin);
+      }
     });
-    inject(DestroyRef).onDestroy(() => this.instance()?.remove());
-    effect(() => {
-      const instance = this.instance();
-      if (!instance) return;
-      this.updateMarkers(instance, this.position(), this.places());
-    });
+    inject(DestroyRef).onDestroy(() => this.instance?.remove());
+  }
+
+  resetMap() {
+    this.instance?.closePopup();
+    const bounds = latLngBounds(clinicBounds.getSouthWest(), clinicBounds.getNorthEast());
+    if (this.userMarker) bounds.extend(this.userMarker.getLatLng());
+    this.instance?.fitBounds(bounds, { padding: [24, 24], animate: false });
   }
 
   show(id: string) {
     const pin = this.clinicMarkers.get(id);
     if (!pin) return;
+
+    this.instance?.setView(pin.getLatLng(), 14, { animate: false });
     pin.openPopup();
     this.canvas().nativeElement.scrollIntoView({ block: 'nearest' });
   }
 
-  private updateMarkers(instance: LeafletMap, position: Coordinates, places: NearbyPlace[]) {
-    this.pins.clearLayers();
-    this.clinicMarkers.clear();
-    const origin = latLng(position.latitude, position.longitude);
-    const bounds = latLngBounds([origin]);
-    const userIcon = divIcon({ className: 'nearby-user-pin', iconSize: [16, 16] });
-    const clinicIcon = divIcon({ className: 'nearby-clinic-pin', iconSize: [18, 18] });
-
-    marker(origin, { icon: userIcon, alt: 'Your location', title: 'Your location', zIndexOffset: 100 })
-      .bindPopup('Your location').addTo(this.pins);
-
-    for (const place of places) {
-      const point = latLng(place.latitude, place.longitude);
-      const label = document.createElement('span');
-      label.textContent = place.name + ' · ' + place.distanceKm.toFixed(1) + ' km away';
-      const pin = marker(point, { icon: clinicIcon, title: place.name, alt: place.name })
-        .bindPopup(label).addTo(this.pins);
-      this.clinicMarkers.set(place.id, pin);
-      bounds.extend(point);
-    }
-
-    instance.fitBounds(bounds, { padding: [22, 22], maxZoom: 14, animate: false });
-  }
-}
-
-@Component({
-  selector: 'vitalis-nearby-search',
-  imports: [NearbyMap],
-  templateUrl: './nearby-search.html',
-})
-export class NearbySearch {
-  private readonly location = inject(ClinicLocation);
-  private readonly nearby = inject(NearbyClinics);
-  readonly radius = searchRadiusKm;
-  readonly busy = signal(false);
-  readonly status = signal('');
-  readonly position = signal<Coordinates | null>(null);
-  readonly places = signal<NearbyPlace[]>([]);
-
-  async findNearby() {
+  async locate() {
     this.busy.set(true);
-    this.position.set(null);
-    this.places.set([]);
     this.status.set('Waiting for your location…');
     try {
-      const position = await this.location.getPosition();
-      this.position.set(position);
-      this.status.set('Searching for clinics and hospitals…');
-      const places = await this.nearby.find(position);
-      this.places.set(places);
-      this.status.set(places.length
-        ? places.length + (places.length === 1 ? ' facility found' : ' facilities found') + ' within ' + this.radius + ' km.'
-        : 'OpenStreetMap has no clinics or hospitals listed within ' + this.radius + ' km of this location.');
+      const { latitude, longitude } = await this.location.getPosition();
+      const origin = latLng(latitude, longitude);
+      this.origin.set(origin);
+      this.userMarker?.remove();
+      this.userMarker = undefined;
+
+      if (this.instance && this.locationOnMap()) {
+        const icon = divIcon({ className: 'nearby-user-pin', iconSize: [16, 16] });
+        this.userMarker = marker(origin, { icon, title: 'Your location', zIndexOffset: 100 })
+          .bindPopup('Your approximate location').addTo(this.instance);
+        this.resetMap();
+      }
+      this.status.set(this.locationOnMap()
+        ? 'Clinics are ordered by distance from your location.'
+        : 'Your location is outside the map area. The list still shows distances to the demo clinics in Caldas.');
     } catch (error) {
-      this.status.set(error instanceof Error ? error.message : 'Unable to search for nearby clinics.');
+      this.status.set(error instanceof Error ? error.message : 'Unable to locate you.');
     } finally {
       this.busy.set(false);
     }

@@ -1,32 +1,39 @@
 <section class="nearby-section" aria-labelledby="nearby-title">
   <div class="nearby-heading">
     <div>
-      <h2 id="nearby-title">Clinics near you</h2>
-      <p>Search for clinics and hospitals within {{ radius }} km. An approximate search area is sent to the map provider.</p>
+      <h2 id="nearby-title">Vitalis clinics in Caldas</h2>
+      <p>Explore our fictional clinics in Manizales and around Caldas.</p>
     </div>
-    <button type="button" (click)="findNearby()" [disabled]="busy()">
-      {{ busy() ? 'Finding nearby clinics…' : 'Use my location' }}
-    </button>
+    <div class="actions">
+      <button type="button" (click)="locate()" [disabled]="busy()">
+        {{ busy() ? 'Getting your location…' : 'Use my location' }}
+      </button>
+      <button type="button" class="secondary" (click)="resetMap()">Show all clinics</button>
+    </div>
   </div>
   <p class="nearby-status" role="status">{{ status() }}</p>
-  @if (position(); as center) {
-    <div class="nearby-grid">
-      <div class="nearby-map-frame">
-        <vitalis-nearby-map #clinicMap [position]="center" [places]="places()" />
-        <p class="nearby-legend"><span class="legend-user"></span> Your location <span class="legend-clinic"></span> Clinic or hospital</p>
-      </div>
-      @if (places().length) {
-        <ol class="nearby-results" aria-label="Nearby facilities by distance">
-          @for (place of places(); track place.id) {
-            <li>
-              <button type="button" class="nearby-result" (click)="clinicMap.show(place.id)">
-                <strong>{{ place.name }}</strong>
-                <span>{{ place.kind }} · {{ place.distanceKm.toFixed(1) }} km</span>
-              </button>
-            </li>
-          }
-        </ol>
-      }
+  <div class="nearby-grid">
+    <div class="nearby-map-frame">
+      <div #mapCanvas class="nearby-map" role="region" aria-label="Map of demo clinics in Caldas"></div>
+      <p class="nearby-legend">
+        <span class="legend-clinic" aria-hidden="true"></span> Vitalis demo clinic
+        @if (locationOnMap()) {
+          <span class="legend-user" aria-hidden="true"></span> Your location
+        }
+      </p>
     </div>
-  }
+    <ol class="nearby-results" aria-label="Vitalis demo clinic locations">
+      @for (place of places(); track place.id) {
+        <li>
+          <button type="button" class="nearby-result" (click)="show(place.id)">
+            <strong>{{ place.name }}</strong>
+            <span>
+              {{ place.address }}
+              @if (place.distanceKm !== null) { · {{ place.distanceKm.toFixed(1) }} km }
+            </span>
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
 </section>
