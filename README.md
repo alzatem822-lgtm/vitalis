@@ -28,7 +28,7 @@ Angular starts in `src/main.ts`. Routes and shared styles are in `src/routes.ts`
 - `src/account/` holds registration, sign-in, bookings and the account.
 - `src/shared/` holds the catalog and shared services.
 
-`images/` holds local media and `mockups/` holds the design references.
+`images/` holds local media.
 
 | Requirement | Where to find it | How to try it |
 | --- | --- | --- |
@@ -47,11 +47,19 @@ Angular starts in `src/main.ts`. Routes and shared styles are in `src/routes.ts`
 
 The local `simplified` branch starts from the original Vitalis history, including Mariana and Santiago’s commits.
 
-## Mockups
+## Image credits
 
-- English [low-fidelity wireframe](mockups/low-fidelity.png), [medium-fidelity mockup](mockups/medium-fidelity.png) and [interactive prototype](mockups/high-fidelity-prototype.html).
-- Original [wireframe](mockups/original-wireframe.png) and [interactive prototype](mockups/original-prototype.html).
-- [Image credits](mockups/image-credits.md).
+Portraits are stock images used to illustrate fictional profiles. The schematic map was created for the project.
+
+| Asset         | Source                                                  |
+| ------------- | ------------------------------------------------------- |
+| Hero and Noah | [Pexels 5452293](https://www.pexels.com/photo/5452293/) |
+| Medical team  | [Pexels 6129507](https://www.pexels.com/photo/6129507/) |
+| Elina         | [Pexels 5215024](https://www.pexels.com/photo/5215024/) |
+| Adam          | [Pexels 5452268](https://www.pexels.com/photo/5452268/) |
+| Mia           | [Pexels 4173251](https://www.pexels.com/photo/4173251/) |
+| Olivia        | [Pexels 8376277](https://www.pexels.com/photo/8376277/) |
+| Liam          | [Pexels 5327656](https://www.pexels.com/photo/5327656/) |
 
 ## Individual demo
 
