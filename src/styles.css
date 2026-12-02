@@ -509,6 +509,14 @@ p, small {
   margin-left: .55rem;
 }
 
+.nearby-legend .legend-line {
+  width: 1.35rem;
+  height: 0;
+  margin-left: .55rem;
+  border-top: 2px dashed #1766c7;
+  border-radius: 0;
+}
+
 .nearby-results {
   max-height: 28rem;
   overflow: auto;

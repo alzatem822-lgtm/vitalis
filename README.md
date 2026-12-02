@@ -38,7 +38,7 @@ Angular starts in `src/main.ts`. Routes and shared styles are in `src/routes.ts`
 | Login and session | `/auth/login`, `account/auth.ts`, `shared/store.ts`, `routes.ts` | Open `/account` signed out. Try an incorrect password, sign in, reload, then sign out. |
 | Frontend practices | `src/` | Find typed models, Angular services, reusable components, lazy-loaded private screens, shared CSS variables and accessible labels. |
 | Cookies | `Cookies` in `shared/store.ts`, Contact and footer | Accept, choose a clinic, reload, then reset cookie preferences. Decline and choose again to test the temporary selection. |
-| Geolocation | `/home`, `/contact`, `ClinicLocation` in `shared/store.ts` | Use **Use my location**, grant or deny permission, then select a demo clinic to open its map marker. |
+| Geolocation | `/home`, `/contact`, `ClinicLocation` in `shared/store.ts` | Use **Use my location**, grant or deny permission, then select a dashed line or clinic marker to see the straight-line distance. |
 | Responsive layout | `styles.css`, `layout/header.html` | Check the site at 360, 768 and 1280 pixels and open the mobile menu. |
 | Drag and drop | `/account`, `account/account.ts` | Add two favorite doctors. Drag one, then use the arrow buttons. Reload to confirm the order persists. |
 | Appointments | `/appointments/new`, `/account`, `account/account.ts` | Book from a doctor card, review the details, confirm, then cancel through My account. |
