@@ -1,45 +1,79 @@
-# Individual demonstration study guide
+# Study guide
 
-Both team members must explain the complete application and make a small change without relying on the other person's files being unfamiliar. Start with the following paths, then rehearse the walkthrough in `demo-script.md`.
+Start with the page in the browser, open its HTML, find the event handler in its TypeScript file, then follow the injected service. All source paths below start at `src/app/`.
 
-## Reading order
+## Read these files first
 
-1. `src/app/app.ts` and `app.routes.ts`: the shell contains shared header/footer and the route outlet; route entries lazy-load individual pages.
-2. `src/app/domain/models.ts` and `infrastructure/demo-catalog.adapter.ts`: understand the data shapes and the IDs linking doctors, specialties and clinics.
-3. `presentation/pages/auth/register.component.ts`, `register.component.html`, `auth-form.ts` and `application/auth.service.ts`: follow form validation, account creation and the session signal.
-4. `presentation/pages/auth/auth.guard.ts`: explain why a signed-out visitor gets a URL tree for sign-in and how `returnUrl` preserves the chosen doctor.
-5. `presentation/pages/appointments/new-appointment.component.ts` and `.html`, then `application/appointments.service.ts`: follow selections, derived availability, review and the final write-time checks.
-6. `presentation/pages/account/account.component.ts` and `.html`: understand the current-account filter and confirmation before cancellation.
-7. `presentation/pages/account/favorite-list.component.ts` and `.html`, then `application/favorites.service.ts`: explain how dragging and move buttons call the same ordering logic.
-8. `application/cookie.service.ts`, `application/geolocation.service.ts` and `presentation/pages/public/contact.component.ts`: connect consent, preferred clinic, nearest clinic and the manual fallback.
+1. `app.ts`: shared header, router outlet, footer and cookie banner.
+2. `app.routes.ts`: each URL loads one component; account and booking use `authGuard`.
+3. `models.ts`: interfaces connect doctors, clinics, accounts, appointments and favorites.
+4. `pages/register.component.html` and `.ts`: controls, validators, field errors and submit.
+5. `services/auth.service.ts`: create an account, verify credentials, restore a session and sign out.
+6. `pages/contact.component.ts` and the cookie/location services: consent, remembered clinic and nearest clinic.
+7. `pages/favorite-list.component.ts` and `services/favorites.service.ts`: dragging and buttons use the same move operation.
+8. `pages/new-appointment.component.ts`, `services/appointments.service.ts` and `pages/account.component.ts`: review, save, list and cancel bookings.
 
-## Questions and short explanations
+## Explain the flows
 
-**What is data binding here?** Interpolation such as `{{ message() }}` renders values. Property binding such as `[disabled]="busy()"` updates an element property. Event binding such as `(click)="cancel(id)"` invokes a handler. Reactive form bindings connect inputs to typed controls.
+### Register and sign in
 
-**Why use a service?** Components handle the page's state and interaction. Shared services own account, booking, favorite, cookie and location rules. A new screen can reuse the same validation and persistence.
+The HTML uses `[formGroup]`, `formControlName` and `(ngSubmit)`. `FormBuilder` creates the controls. Built-in validators check required values, email format and password length; `auth-form.ts` checks the name and matching confirmation. Invalid controls have messages, and invalid forms disable submission.
 
-**What is a guard?** A function run before entering a route. Our guard returns true for a session or a Router URL tree for sign-in. A browser guard demonstrates navigation control; it is not server authorization.
+The component calls `AuthService`. Registration normalizes email, checks duplicates and stores the account. Login looks up that account and compares the password digest. The `currentUser` signal is the visible session; local storage lets it survive reload. Logout removes the saved session. Password functions at the bottom of the service retain the previous saved-account format; pages never handle stored digests.
 
-**Why signals and computed values?** A signal stores reactive state. A computed value derives information, such as clinic choices or current-user favorites, and updates when its dependencies change. Computed values do not write local storage.
+`auth.guard.ts` redirects signed-out visitors to login and keeps the intended destination. The destination helper allows only account or booking URLs.
 
-**Where is an observable used?** The booking form exposes `valueChanges`, an observable. `toSignal` connects those emissions to the computed selections and availability; it manages the subscription with the component's lifecycle.
+### Cookies and location
 
-**What is the lifecycle relevant to this app?** Dependency injection and field initialization prepare the component. Angular renders bindings and updates them as state changes. Component-scoped utilities such as `toSignal` are cleaned up when the component is destroyed. The booking constructor adjusts the initial clinic/time for a preselected doctor.
+`CookieService.set/get/delete` contain the browser operations. The banner saves acceptance or rejection. Accepting permits the preferred clinic cookie; resetting deletes both cookies. Contact reads the remembered clinic and keeps manual selection available.
 
-**Why validate twice?** The form gives immediate feedback. The booking service rechecks the latest stored data when confirming because a slot can be taken after the review page opens.
+`GeolocationService.getPosition` calls `navigator.geolocation.getCurrentPosition`. It converts permission denial, timeout and unavailable location into useful messages. Contact awaits the result and shows the nearest clinic. `distanceKm` estimates straight-line distance. The request counter in Contact prevents a late result from overwriting a newer manual choice.
 
-**How is data kept separate?** Each appointment and favorite stores `userId`. Reads filter by the current account. Cancellation verifies ownership again. Frontend filtering is part of the local demo, not a production privacy boundary.
+### Favorites and dragging
 
-**How is mobile supported?** Shared SCSS changes navigation and grid layouts at breakpoints. Flexible widths prevent horizontal overflow. Favorites offer named move buttons as a touch and keyboard alternative to dragging.
+Angular CDK supplies the dragged item's previous and current indices. `drop` converts them to an offset and calls `move`. Mobile move buttons call the same method.
 
-## Ten minute change exercises
+The service removes the doctor from its old array position, inserts it into the new one and saves order values. Every record contains `userId`, so saving one patient's order keeps other accounts intact. The success message and CDK preview give feedback.
 
-1. Change the minimum password length. Update the form validator, HTML attribute and help text, service minimum and related test. Follow `authentication.md`.
-2. Add a new booking time in the `APPOINTMENT_TIMES` constant. Verify it appears for a future date, can be reserved and disappears after confirmation.
-3. Add a new required booking field. Extend the input model, control, labelled HTML field, summary and storage checks, then update the booking test.
-4. Change a favorite status message. Locate the action handler, edit the string and demonstrate both dragging and a move button.
-5. Change a cookie's lifetime. Locate `chooseConsent` or `rememberClinic`, adjust days and verify consent, reset and reload behavior.
-6. Change the geolocation timeout. Edit `getCurrentPosition` options in `infrastructure/browser-location.adapter.ts`, keep error handling and demonstrate manual selection after a simulated timeout.
+### Booking
 
-Run `npm test -- --watch=false` and `npm run build` after functional changes. Practice on a separate branch and preserve the verified release tag. The actual individual oral demonstration must be completed by each student.
+The component reads its reactive form directly. `clinicOptions()` returns compatible clinics; `times()` asks the service for future, unbooked times. Changing the doctor resets the incompatible clinic and time.
+
+Review displays the selection without saving. Confirm calls `book`, which checks session, clinic, future date and slot conflicts before writing. The confirmed signal switches the page to success. The account page shows the current patient's history. Cancel checks ownership and changes status, reopening the slot.
+
+## Small changes to rehearse
+
+| Requested change                  | Edit                                                                                                                                         |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Increase minimum password length  | `Validators.minLength` in `pages/register.component.ts`, `minlength` and help text in its HTML, and the check in `services/auth.service.ts`. |
+| Add a booking time                | `APPOINTMENT_TIMES` in `services/appointments.service.ts`; reserve it on a future date.                                                      |
+| Add a doctor                      | `DOCTORS` in `services/catalog.service.ts`; use existing specialty and clinic IDs.                                                           |
+| Change remembered-clinic lifetime | Days passed by `CookieService.rememberClinic`.                                                                                               |
+| Change location timeout           | Options for `getCurrentPosition` in `services/geolocation.service.ts`.                                                                       |
+| Change favorite feedback          | Success strings in `pages/favorite-list.component.ts`.                                                                                       |
+| Change colors or form spacing     | `styles/_theme.scss` or `styles/_forms-and-account.scss`.                                                                                    |
+
+## Concepts for questions
+
+- **Binding:** `{{ value() }}` displays data; `[disabled]` sets a property; `(click)` handles an event; reactive forms connect controls to inputs.
+- **Dependency injection:** `@Injectable({ providedIn: 'root' })` provides shared logic; `inject(AuthService)` obtains it.
+- **Signals:** `signal` stores changing state; `computed` derives a value, such as visible favorites.
+- **Guard:** checks access before navigation and can return a router URL tree for a redirect.
+- **Lazy loading:** `loadComponent` imports a page when its route is visited.
+- **Lifecycle:** Angular creates components and updates templates as state changes. Constructors prepare initial values; lifecycle hooks run work at defined stages when needed.
+- **Observable:** a stream of values over time. Reactive forms expose `valueChanges`; this version reads current controls directly and needs no subscription.
+- **Responsive layout:** flexible grids, image widths and SCSS breakpoints adapt the components.
+
+## Manual verification
+
+1. Run `npm run build` and `npm start`.
+2. Open the four public menu routes and an invalid URL; check active links and 404.
+3. Enter invalid registration data and mismatched passwords, then create a fictional account.
+4. Sign out, open `/account`, try a wrong password, sign in correctly and reload.
+5. Accept cookies, select a clinic in Contact, reload, reset preferences and decline.
+6. Request location with permission granted or a simulated location; also try denial and manual selection.
+7. Add two favorite doctors, drag one, reload, use move buttons and remove a favorite.
+8. Book a future slot, review, confirm, reload history and cancel. A second account must not see the first account's history or favorites.
+9. Check 360, 768 and 1280 px, including mobile menu, forms and drag alternatives. Inspect the browser console.
+
+The presentation is individual. Each person should finish the walkthrough and one small modification without help.

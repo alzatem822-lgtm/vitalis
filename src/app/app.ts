@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './presentation/layout/header.component';
-import { FooterComponent } from './presentation/layout/footer.component';
-import { CookieBannerComponent } from './presentation/layout/cookie-banner.component';
+import { HeaderComponent } from './layout/header.component';
+import { FooterComponent } from './layout/footer.component';
+import { CookieBannerComponent } from './layout/cookie-banner.component';
 
 @Component({
   selector: 'app-root',
