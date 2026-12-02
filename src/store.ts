@@ -196,10 +196,17 @@ export class Cookies {
   }
 }
 
+export interface ClinicLocationResult {
+  clinicId: string;
+  distance: number;
+  latitude: number;
+  longitude: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ClinicLocation {
   nearest() {
-    return new Promise<{ clinicId: string; distance: number }>((resolve, reject) => {
+    return new Promise<ClinicLocationResult>((resolve, reject) => {
       if (!navigator.geolocation) {
         reject(new Error('Location is unavailable in this browser. Choose a clinic manually.'));
         return;
@@ -213,7 +220,8 @@ export class ClinicLocation {
             Math.cos(coords.latitude * radians) * Math.cos(clinic.latitude * radians) * Math.sin(lng) ** 2;
           return { clinicId: clinic.id, distance: 12742 * Math.asin(Math.sqrt(Math.min(1, a))) };
         });
-        resolve(distances.sort((a, b) => a.distance - b.distance)[0]);
+        const nearest = distances.sort((a, b) => a.distance - b.distance)[0];
+        resolve({ ...nearest, latitude: coords.latitude, longitude: coords.longitude });
       }, error => {
         const message = error.code === 1 ? 'Location permission was denied.' :
           error.code === 3 ? 'The location request timed out.' : 'Your location could not be found.';

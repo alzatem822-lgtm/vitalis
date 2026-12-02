@@ -1,7 +1,31 @@
 <section class="wrap section">
   <header class="section-title"><h1>Contact</h1><p>Choose a Vitalis clinic in Bogotá.</p></header>
   <div class="split">
-    <img class="feature-image map" src="images/bogota-map.png" alt="Illustrative map of Vitalis clinics in Bogotá">
+    <figure class="clinic-map">
+      <div class="clinic-map-image">
+        <img src="images/bogota-map.png" alt="Illustrative map of Vitalis clinics in Bogotá" width="1100" height="650">
+        @if (clinicMarker(); as point) {
+          <span class="map-clinic-marker" [style.left.%]="point.x" [style.top.%]="point.y" aria-hidden="true"></span>
+        }
+        @if (userMarker(); as point) {
+          <span class="map-user-marker" [style.left.%]="point.x" [style.top.%]="point.y" aria-hidden="true"></span>
+        }
+      </div>
+      @if (selected(); as clinic) {
+        <figcaption class="map-caption">
+          <span class="map-key map-key-clinic" aria-hidden="true"></span>
+          <strong>{{ clinic.name }}</strong>
+          @if (nearest(); as result) {
+            <span>· About {{ result.distance.toFixed(1) }} km away</span>
+          }
+          @if (userMarker()) {
+            <small><span class="map-key map-key-user" aria-hidden="true"></span> Your approximate location</small>
+          } @else if (nearest()) {
+            <small>Your location is outside the map area.</small>
+          }
+        </figcaption>
+      }
+    </figure>
     <div class="card stack">
       <h2>Find a clinic</h2>
       <button type="button" (click)="findNearest()" [disabled]="busy()">{{ busy() ? 'Finding the nearest clinic…' : 'Find nearest clinic' }}</button>
@@ -12,7 +36,11 @@
       </select>
       <div role="status">
         @if (message()) { <p>{{ message() }}</p> }
-        @if (selected(); as clinic) { <p><strong>Selected clinic</strong><br>{{ clinic.name }} · {{ clinic.address }}</p> }
+        @if (nearest(); as result) {
+          <p><strong>Closest clinic: {{ selected()?.name }}</strong><br>About {{ result.distance.toFixed(1) }} km in a straight line.</p>
+        } @else if (selected(); as clinic) {
+          <p><strong>Selected clinic</strong><br>{{ clinic.name }} · {{ clinic.address }}</p>
+        }
       </div>
       @if (selected(); as clinic) {
         <a class="button secondary" routerLink="/appointments/new" [queryParams]="{ clinicId: clinic.id }">Book at this clinic</a>

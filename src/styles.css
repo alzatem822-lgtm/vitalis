@@ -120,7 +120,22 @@ p, small { color: var(--muted); }
 .testimonial { padding: clamp(1.25rem, 3.8vw, 2.75rem); }
 .testimonial blockquote { margin: .6rem 0 1rem; }
 .stars { color: #926016; letter-spacing: .15em; }
-.map { object-fit: contain; background: var(--tint); }
+.clinic-map { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.clinic-map-image { position: relative; }
+.clinic-map-image img { width: 100%; height: auto; }
+.map-clinic-marker, .map-user-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white;
+}
+.map-clinic-marker { width: 1.25rem; height: 1.25rem; border: 3px solid var(--green); }
+.map-user-marker { width: .65rem; height: .65rem; background: #1766c7; }
+.map-caption { padding: .75rem 1rem; background: var(--tint); }
+.map-caption small { display: block; margin-top: .35rem; }
+.map-key { display: inline-block; width: .65rem; height: .65rem; margin-right: .25rem; border-radius: 50%; }
+.map-key-clinic { border: 2px solid var(--green); }
+.map-key-user { background: #1766c7; }
 .filter { max-width: 24rem; margin-bottom: 1.25rem; }
 .clinic-list { margin-top: 1.5rem; }
 .clinic-list h2, .account h2 { font-size: 1.35rem; }
