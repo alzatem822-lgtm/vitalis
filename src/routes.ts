@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router, Routes } from '@angular/router';
 import { DemoStore } from './store';
-import { HomePage, SpecialtiesPage, AboutPage, DoctorsPage, ContactPage, NotFoundPage } from './public-pages';
+import { HomePage, SpecialtiesPage, AboutPage, DoctorsPage, NotFoundPage } from './public-pages';
 import { LoginPage, RegisterPage } from './auth';
 
 const requireAccount: CanActivateFn = (_, state) => {
@@ -15,7 +15,7 @@ export const routes: Routes = [
   { path: 'specialties', component: SpecialtiesPage, title: 'Vitalis | Specialties' },
   { path: 'about', component: AboutPage, title: 'Vitalis | About us' },
   { path: 'doctors', component: DoctorsPage, title: 'Vitalis | Doctors' },
-  { path: 'contact', component: ContactPage, title: 'Vitalis | Contact' },
+  { path: 'contact', title: 'Vitalis | Contact', loadComponent: () => import('./nearby').then(page => page.ContactPage) },
   { path: 'auth/login', component: LoginPage, title: 'Vitalis | Sign in' },
   { path: 'auth/register', component: RegisterPage, title: 'Vitalis | Create account' },
   { path: 'appointments/new', canActivate: [requireAccount], title: 'Vitalis | Book an appointment',

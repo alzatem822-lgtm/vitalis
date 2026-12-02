@@ -120,25 +120,27 @@ p, small { color: var(--muted); }
 .testimonial { padding: clamp(1.25rem, 3.8vw, 2.75rem); }
 .testimonial blockquote { margin: .6rem 0 1rem; }
 .stars { color: #926016; letter-spacing: .15em; }
-.clinic-map { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.clinic-map-image { position: relative; }
-.clinic-map-image img { width: 100%; height: auto; }
-.map-clinic-marker, .map-user-marker {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px white;
-}
-.map-clinic-marker { width: 1.25rem; height: 1.25rem; border: 3px solid var(--green); }
-.map-user-marker { width: .65rem; height: .65rem; background: #1766c7; }
-.map-caption { padding: .75rem 1rem; background: var(--tint); }
-.map-caption small { display: block; margin-top: .35rem; }
-.map-key { display: inline-block; width: .65rem; height: .65rem; margin-right: .25rem; border-radius: 50%; }
-.map-key-clinic { border: 2px solid var(--green); }
-.map-key-user { background: #1766c7; }
+.nearby-section, .demo-clinics { margin-top: 2.5rem; }
+.nearby-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.nearby-heading p { margin-top: .5rem; }
+.nearby-status:not(:empty) { margin-top: 1rem; }
+.nearby-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+.nearby-map-frame { grid-column: 1 / -1; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); }
+.nearby-map-frame:has(+ .nearby-results) { grid-column: auto; }
+.nearby-map { height: clamp(18rem, 42vw, 28rem); isolation: isolate; background: var(--tint); }
+.nearby-clinic-pin, .nearby-user-pin { border: 2px solid white; border-radius: 50%; box-shadow: 0 1px 4px #0007; }
+.nearby-clinic-pin, .legend-clinic { background: var(--green); }
+.nearby-user-pin, .legend-user { background: #1766c7; }
+.nearby-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .65rem .8rem; font-size: .85rem; }
+.nearby-legend span { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; }
+.nearby-legend .legend-clinic { margin-left: .55rem; }
+.nearby-results { max-height: 28rem; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.nearby-results li + li { margin-top: .4rem; }
+.nearby-result { display: grid; width: 100%; justify-items: start; gap: .25rem; padding: .65rem .85rem; border-radius: .65rem; border-color: var(--line); color: var(--ink); background: white; text-align: left; overflow-wrap: anywhere; }
+.nearby-result span { color: var(--muted); font-weight: 400; }
 .filter { max-width: 24rem; margin-bottom: 1.25rem; }
 .clinic-list { margin-top: 1.5rem; }
-.clinic-list h2, .account h2 { font-size: 1.35rem; }
+.clinic-list h3, .account h2 { font-size: 1.35rem; }
 .clinic-list p { margin-block: .55rem; }
 
 label { display: block; font-size: .91rem; font-weight: 650; }
@@ -187,7 +189,7 @@ input, select { display: block; width: 100%; min-width: 0; min-height: 2.75rem; 
   .wrap { width: calc(100% - 2rem); }
   .site-menu, .site-menu.open, .site-menu nav { flex-direction: column; align-items: stretch; }
   .site-menu nav { gap: .2rem; }
-  .split, .three, .footer-grid, .account-grid { grid-template-columns: 1fr; }
+  .split, .three, .footer-grid, .account-grid, .nearby-grid { grid-template-columns: 1fr; }
   .hero-inner .feature-image { aspect-ratio: 1.5; }
 }
 @media (max-width: 430px) {

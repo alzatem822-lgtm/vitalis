@@ -30,7 +30,7 @@ All application code lives directly in `src/`. There is one shared `styles.css`.
 | Login and session | `/auth/login`, `auth.ts`, `store.ts`, `routes.ts` | Open `/account` signed out. Try an incorrect password, sign in, reload, then sign out. |
 | Frontend practices | `src/` | Find typed models, Angular services, reusable components, lazy-loaded private screens, shared CSS variables and accessible labels. |
 | Cookies | `Cookies` in `store.ts`, Contact and footer | Accept, choose a clinic, reload, then reset cookie preferences. Decline and choose again to test the temporary selection. |
-| Geolocation | `/contact`, `ClinicLocation` in `store.ts` | Use **Find nearest clinic**, grant or deny permission, or select a clinic manually. |
+| Geolocation | `/contact`, `ClinicLocation` in `store.ts` | Use **Use my location**, grant or deny permission, then select a clinic result to open its map marker. |
 | Responsive layout | `styles.css`, `header.html` | Check the site at 360, 768 and 1280 pixels and open the mobile menu. |
 | Drag and drop | `/account`, `account.ts` | Add two favorite doctors. Drag one, then use the arrow buttons. Reload to confirm the order persists. |
 | Appointments | `/appointments/new`, `/account`, `account.ts` | Book from a doctor card, review the details, confirm, then cancel through My account. |
@@ -55,4 +55,4 @@ The local `simplified` branch starts from the original Vitalis history, includin
 
 ## Demo limits
 
-Use fictional data. Accounts, bookings, favorites and the newsletter demo are stored in the current browser. Passwords use salted PBKDF2 hashes. Geolocation and password hashing need localhost or HTTPS. Clinic distances are straight-line estimates. This project demonstrates frontend authentication. Production authorization, shared bookings and email delivery would need a server.
+Use fictional data. Accounts, bookings, favorites and the newsletter demo are stored in the current browser. Passwords use salted PBKDF2 hashes. Geolocation and password hashing need localhost or HTTPS. The nearby map shows clinics and hospitals listed in OpenStreetMap within 5 km. It sends an approximate search area to the Overpass provider and calculates straight-line distances in the browser. The selected Vitalis demo clinic is used for demo bookings. This project demonstrates frontend authentication. Production authorization, shared bookings and email delivery would need a server.

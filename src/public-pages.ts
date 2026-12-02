@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { clinics, Doctor, doctors, specialties, Specialty } from './catalog';
-import { ClinicLocation, ClinicLocationResult, Cookies, DemoStore } from './store';
+import { Doctor, doctors, specialties, Specialty } from './catalog';
+import { DemoStore } from './store';
 
 @Component({
   selector: 'vitalis-specialties',
@@ -46,7 +46,7 @@ export class HomePage {
       description: 'Explore our doctors by specialty and find the right fit for your next visit.' },
     { title: 'Find a clinic', accent: 'near you.', label: 'Care in Bogotá', image: 'bogota-map.png',
       alt: 'Illustrative map of clinic locations in Bogotá', route: '/contact', action: 'Explore our clinics',
-      description: 'Explore our three Bogotá locations or use your location to find the closest one.' },
+      description: 'Explore our three Bogotá demo locations or use your location to find clinics and hospitals near you.' },
   ];
   readonly selected = signal(0);
   readonly slide = computed(() => this.slides[this.selected()]);
@@ -88,62 +88,6 @@ export class DoctorsPage {
 
   changeFilter(id: string) {
     void this.router.navigate([], { relativeTo: this.route, queryParams: { specialtyId: id || null } });
-  }
-}
-
-// Fit geographic coordinates to the three clinic pins in the existing illustration.
-function mapPoint(latitude: number, longitude: number) {
-  const north = latitude - 4.6765;
-  const east = longitude - (-74.0525);
-  return {
-    x: 53.85 + east * 377.62 + north * 181.95,
-    y: 45.38 - east * 890.17 - north * 26.38,
-  };
-}
-
-@Component({ imports: [RouterLink], templateUrl: './contact.html' })
-export class ContactPage {
-  readonly cookies = inject(Cookies);
-  private readonly location = inject(ClinicLocation);
-  readonly clinics = clinics;
-  readonly selected = computed(() => clinics.find(clinic => clinic.id === this.cookies.clinic()));
-  private readonly result = signal<ClinicLocationResult | null>(null);
-  readonly nearest = computed(() => {
-    const result = this.result();
-    return result?.clinicId === this.selected()?.id ? result : null;
-  });
-  readonly clinicMarker = computed(() => {
-    const clinic = this.selected();
-    return clinic ? mapPoint(clinic.latitude, clinic.longitude) : null;
-  });
-  readonly userMarker = computed(() => {
-    const result = this.nearest();
-    if (!result) return null;
-    const point = mapPoint(result.latitude, result.longitude);
-    return point.x >= 2 && point.x <= 98 && point.y >= 2 && point.y <= 98 ? point : null;
-  });
-  readonly busy = signal(false);
-  readonly message = signal('');
-
-  select(id: string) {
-    this.cookies.rememberClinic(id);
-    this.result.set(null);
-    this.message.set('');
-  }
-
-  async findNearest() {
-    this.busy.set(true);
-    this.result.set(null);
-    this.message.set('');
-    try {
-      const result = await this.location.nearest();
-      this.select(result.clinicId);
-      this.result.set(result);
-    } catch (error) {
-      this.message.set((error as Error).message);
-    } finally {
-      this.busy.set(false);
-    }
   }
 }
 

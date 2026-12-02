@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { clinics, doctors } from './catalog';
+import { doctors } from './catalog';
 
 interface User {
   id: string;
@@ -196,36 +196,25 @@ export class Cookies {
   }
 }
 
-export interface ClinicLocationResult {
-  clinicId: string;
-  distance: number;
+export interface Coordinates {
   latitude: number;
   longitude: number;
 }
 
 @Injectable({ providedIn: 'root' })
 export class ClinicLocation {
-  nearest() {
-    return new Promise<ClinicLocationResult>((resolve, reject) => {
+  getPosition() {
+    return new Promise<Coordinates>((resolve, reject) => {
       if (!navigator.geolocation) {
-        reject(new Error('Location is unavailable in this browser. Choose a clinic manually.'));
+        reject(new Error('Location is unavailable in this browser.'));
         return;
       }
-      navigator.geolocation.getCurrentPosition(({ coords }) => {
-        const radians = Math.PI / 180;
-        const distances = clinics.map(clinic => {
-          const lat = (clinic.latitude - coords.latitude) * radians / 2;
-          const lng = (clinic.longitude - coords.longitude) * radians / 2;
-          const a = Math.sin(lat) ** 2 +
-            Math.cos(coords.latitude * radians) * Math.cos(clinic.latitude * radians) * Math.sin(lng) ** 2;
-          return { clinicId: clinic.id, distance: 12742 * Math.asin(Math.sqrt(Math.min(1, a))) };
-        });
-        const nearest = distances.sort((a, b) => a.distance - b.distance)[0];
-        resolve({ ...nearest, latitude: coords.latitude, longitude: coords.longitude });
+      navigator.geolocation.getCurrentPosition(({ coords: { latitude, longitude } }) => {
+        resolve({ latitude, longitude });
       }, error => {
         const message = error.code === 1 ? 'Location permission was denied.' :
           error.code === 3 ? 'The location request timed out.' : 'Your location could not be found.';
-        reject(new Error(message + ' Choose a clinic manually or try again.'));
+        reject(new Error(message));
       }, { timeout: 9000 });
     });
   }

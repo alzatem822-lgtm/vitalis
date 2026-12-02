@@ -1,59 +1,62 @@
 <section class="wrap section">
-  <header class="section-title"><h1>Contact</h1><p>Choose a Vitalis clinic in Bogotá.</p></header>
-  <div class="split">
-    <figure class="clinic-map">
-      <div class="clinic-map-image">
-        <img src="images/bogota-map.png" alt="Illustrative map of Vitalis clinics in Bogotá" width="1100" height="650">
-        @if (clinicMarker(); as point) {
-          <span class="map-clinic-marker" [style.left.%]="point.x" [style.top.%]="point.y" aria-hidden="true"></span>
-        }
-        @if (userMarker(); as point) {
-          <span class="map-user-marker" [style.left.%]="point.x" [style.top.%]="point.y" aria-hidden="true"></span>
+  <header class="section-title"><h1>Contact</h1><p>Find healthcare facilities near you or choose a Vitalis demo clinic.</p></header>
+
+  <section class="nearby-section" aria-labelledby="nearby-title">
+    <div class="nearby-heading">
+      <div>
+        <h2 id="nearby-title">Clinics near you</h2>
+        <p>Search for clinics and hospitals within {{ radius }} km. An approximate search area is sent to the map provider.</p>
+      </div>
+      <button type="button" (click)="findNearby()" [disabled]="busy()">
+        {{ busy() ? 'Finding nearby clinics…' : 'Use my location' }}
+      </button>
+    </div>
+    <p class="nearby-status" role="status">{{ status() }}</p>
+    @if (position(); as center) {
+      <div class="nearby-grid">
+        <div class="nearby-map-frame">
+          <vitalis-nearby-map #clinicMap [position]="center" [places]="places()" />
+          <p class="nearby-legend"><span class="legend-user"></span> Your location <span class="legend-clinic"></span> Clinic or hospital</p>
+        </div>
+        @if (places().length) {
+          <ol class="nearby-results" aria-label="Nearby facilities by distance">
+            @for (place of places(); track place.id) {
+              <li>
+                <button type="button" class="nearby-result" (click)="clinicMap.show(place.id)">
+                  <strong>{{ place.name }}</strong>
+                  <span>{{ place.kind }} · {{ place.distanceKm.toFixed(1) }} km</span>
+                </button>
+              </li>
+            }
+          </ol>
         }
       </div>
-      @if (selected(); as clinic) {
-        <figcaption class="map-caption">
-          <span class="map-key map-key-clinic" aria-hidden="true"></span>
-          <strong>{{ clinic.name }}</strong>
-          @if (nearest(); as result) {
-            <span>· About {{ result.distance.toFixed(1) }} km away</span>
-          }
-          @if (userMarker()) {
-            <small><span class="map-key map-key-user" aria-hidden="true"></span> Your approximate location</small>
-          } @else if (nearest()) {
-            <small>Your location is outside the map area.</small>
-          }
-        </figcaption>
-      }
-    </figure>
+    }
+  </section>
+
+  <section class="demo-clinics" aria-labelledby="demo-clinics-title">
     <div class="card stack">
-      <h2>Find a clinic</h2>
-      <button type="button" (click)="findNearest()" [disabled]="busy()">{{ busy() ? 'Finding the nearest clinic…' : 'Find nearest clinic' }}</button>
-      <label for="clinic-choice">Or choose a clinic</label>
-      <select id="clinic-choice" #choice [value]="selected()?.id ?? ''" (change)="select(choice.value)" [disabled]="busy()">
+      <h2 id="demo-clinics-title">Vitalis demo clinics</h2>
+      <label for="clinic-choice">Choose a Vitalis clinic in Bogotá</label>
+      <select id="clinic-choice" #choice [value]="selected()?.id ?? ''" (change)="select(choice.value)">
         <option value="" [selected]="!selected()">Choose a clinic</option>
-        @for (clinic of clinics; track clinic.id) { <option [value]="clinic.id" [selected]="selected()?.id === clinic.id">{{ clinic.name }}</option> }
-      </select>
-      <div role="status">
-        @if (message()) { <p>{{ message() }}</p> }
-        @if (nearest(); as result) {
-          <p><strong>Closest clinic: {{ selected()?.name }}</strong><br>About {{ result.distance.toFixed(1) }} km in a straight line.</p>
-        } @else if (selected(); as clinic) {
-          <p><strong>Selected clinic</strong><br>{{ clinic.name }} · {{ clinic.address }}</p>
+        @for (clinic of clinics; track clinic.id) {
+          <option [value]="clinic.id" [selected]="selected()?.id === clinic.id">{{ clinic.name }}</option>
         }
-      </div>
+      </select>
       @if (selected(); as clinic) {
+        <p role="status"><strong>Selected clinic</strong><br>{{ clinic.name }} · {{ clinic.address }}</p>
         <a class="button secondary" routerLink="/appointments/new" [queryParams]="{ clinicId: clinic.id }">Book at this clinic</a>
       }
     </div>
-  </div>
-  <div class="grid three clinic-list">
-    @for (clinic of clinics; track clinic.id) {
-      <article class="card">
-        <h2>{{ clinic.name }}</h2><p>{{ clinic.address }}</p>
-        <button class="secondary" type="button" (click)="select(clinic.id)" [disabled]="busy()" [attr.aria-pressed]="selected()?.id === clinic.id"
-          [attr.aria-label]="'Select ' + clinic.name">Select clinic</button>
-      </article>
-    }
-  </div>
+    <div class="grid three clinic-list">
+      @for (clinic of clinics; track clinic.id) {
+        <article class="card">
+          <h3>{{ clinic.name }}</h3><p>{{ clinic.address }}</p>
+          <button class="secondary" type="button" (click)="select(clinic.id)" [attr.aria-pressed]="selected()?.id === clinic.id"
+            [attr.aria-label]="'Select ' + clinic.name">Select clinic</button>
+        </article>
+      }
+    </div>
+  </section>
 </section>
