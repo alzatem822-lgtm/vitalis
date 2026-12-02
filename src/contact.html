@@ -1,0 +1,31 @@
+<section class="wrap section">
+  <header class="section-title"><h1>Contact</h1><p>Choose a Vitalis clinic in Bogotá.</p></header>
+  <div class="split">
+    <img class="feature-image map" src="images/bogota-map.png" alt="Illustrative map of Vitalis clinics in Bogotá">
+    <div class="card stack">
+      <h2>Find a clinic</h2>
+      <button type="button" (click)="findNearest()" [disabled]="busy()">{{ busy() ? 'Finding the nearest clinic…' : 'Find nearest clinic' }}</button>
+      <label for="clinic-choice">Or choose a clinic</label>
+      <select id="clinic-choice" #choice [value]="selected()?.id ?? ''" (change)="select(choice.value)" [disabled]="busy()">
+        <option value="" [selected]="!selected()">Choose a clinic</option>
+        @for (clinic of clinics; track clinic.id) { <option [value]="clinic.id" [selected]="selected()?.id === clinic.id">{{ clinic.name }}</option> }
+      </select>
+      <div role="status">
+        @if (message()) { <p>{{ message() }}</p> }
+        @if (selected(); as clinic) { <p><strong>Selected clinic</strong><br>{{ clinic.name }} · {{ clinic.address }}</p> }
+      </div>
+      @if (selected(); as clinic) {
+        <a class="button secondary" routerLink="/appointments/new" [queryParams]="{ clinicId: clinic.id }">Book at this clinic</a>
+      }
+    </div>
+  </div>
+  <div class="grid three clinic-list">
+    @for (clinic of clinics; track clinic.id) {
+      <article class="card">
+        <h2>{{ clinic.name }}</h2><p>{{ clinic.address }}</p>
+        <button class="secondary" type="button" (click)="select(clinic.id)" [disabled]="busy()" [attr.aria-pressed]="selected()?.id === clinic.id"
+          [attr.aria-label]="'Select ' + clinic.name">Select clinic</button>
+      </article>
+    }
+  </div>
+</section>

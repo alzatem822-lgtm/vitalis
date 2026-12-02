@@ -1,0 +1,25 @@
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" routerLink="/home" (click)="closeMenu()" aria-label="Vitalis home">
+      <img src="images/favicon.svg" alt="" width="34" height="34"> Vitalis
+    </a>
+    <button class="menu-toggle secondary" type="button" aria-controls="site-menu"
+      [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">☰ Menu</button>
+    <div class="site-menu" id="site-menu" [class.open]="menuOpen" (keydown.escape)="closeMenu()">
+      <nav aria-label="Main navigation">
+        @for (link of links; track link.path) {
+          <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu()">{{ link.label }}</a>
+        }
+      </nav>
+      <div class="actions">
+        @if (store.user()) {
+          <a class="button secondary" routerLink="/account" (click)="closeMenu()">My account</a>
+          <button type="button" (click)="signOut()">Sign out</button>
+        } @else {
+          <a class="button secondary" routerLink="/auth/login" (click)="closeMenu()">Sign in</a>
+          <a class="button" routerLink="/auth/register" (click)="closeMenu()">Create account</a>
+        }
+      </div>
+    </div>
+  </div>
+</header>

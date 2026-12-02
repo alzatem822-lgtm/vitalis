@@ -1,0 +1,67 @@
+<section class="wrap section account">
+  <header class="section-title"><p class="eyebrow">My account</p><h1>Hello, {{ store.user()?.fullName }}</h1><p>{{ store.user()?.email }}</p></header>
+  <div class="account-grid">
+    <section class="card stack">
+      <h2>My appointments</h2>
+      @for (appointment of appointments(); track appointment.id) {
+        <article class="list-row">
+          <div>
+            <h3>{{ doctorName(appointment.doctorId) }}</h3>
+            <p>{{ clinicName(appointment.clinicId) }} · {{ appointment.date }} at {{ appointment.time }}</p>
+            <span class="status" [class.cancelled]="appointment.status === 'cancelled'">
+              {{ appointment.status === 'confirmed' ? 'Confirmed' : 'Cancelled' }}
+            </span>
+          </div>
+          @if (appointment.status === 'confirmed') {
+            @if (cancelId() === appointment.id) {
+              <div><p>Cancel this appointment?</p>
+                <div class="actions">
+                  <button type="button" class="secondary" (click)="cancelId.set(null)">Keep</button>
+                  <button type="button" (click)="cancel(appointment.id)">Yes, cancel</button>
+                </div>
+              </div>
+            } @else {
+              <button type="button" class="secondary" (click)="cancelId.set(appointment.id)">Cancel appointment</button>
+            }
+          }
+        </article>
+      } @empty { <p>You have no appointments yet.</p> }
+      <a class="button" routerLink="/appointments/new">Book an appointment</a>
+    </section>
+    <section class="card stack">
+      <h2>Favorite doctors</h2>
+      @if (otherDoctors().length) {
+        <div class="field">
+          <label for="favorite-doctor">Add a doctor</label>
+          <select id="favorite-doctor" #doctorChoice (change)="add(doctorChoice.value); doctorChoice.value = ''">
+            <option value="">Choose a doctor</option>
+            @for (doctor of otherDoctors(); track doctor.id) {
+              <option [value]="doctor.id">{{ doctor.fullName }}</option>
+            }
+          </select>
+        </div>
+      }
+      @if (favoriteDoctors().length) {
+        <p>Drag a doctor into position or use the move buttons.</p>
+        <ol class="favorite-list">
+          @for (doctor of favoriteDoctors(); track doctor.id; let i = $index; let first = $first; let last = $last) {
+            <li class="list-row" draggable="true" [class.dragging]="dragging() === i" [class.drop-target]="target() === i && dragging() !== i"
+              (dragstart)="start($event, i)" (dragover)="over($event, i)" (drop)="drop($event, i)" (dragend)="endDrag()">
+              <div><span aria-hidden="true">⠿ </span><strong>{{ doctor.fullName }}</strong><p>{{ doctor.role }}</p>
+                <a routerLink="/appointments/new" [queryParams]="{ doctorId: doctor.id }"
+                  [attr.aria-label]="'Book with ' + doctor.fullName">Book appointment</a>
+              </div>
+              <div class="actions reorder">
+                <button type="button" class="secondary" [disabled]="first" [attr.aria-label]="'Move ' + doctor.fullName + ' up'" (click)="move(i, i - 1)">↑</button>
+                <button type="button" class="secondary" [disabled]="last" [attr.aria-label]="'Move ' + doctor.fullName + ' down'" (click)="move(i, i + 1)">↓</button>
+                <button type="button" class="secondary" [attr.aria-label]="'Remove ' + doctor.fullName" (click)="remove(doctor.id)">×</button>
+              </div>
+            </li>
+          }
+        </ol>
+      } @else { <p>Tap the heart next to a doctor to save them here.</p> }
+      <p class="sr-only" role="status">{{ feedback() }}</p>
+      <a class="button secondary" routerLink="/doctors">Browse doctors</a>
+    </section>
+  </div>
+</section>

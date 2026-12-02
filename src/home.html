@@ -1,0 +1,64 @@
+<section class="hero">
+  <div class="wrap split hero-inner">
+    <div>
+      <div aria-live="polite">
+        <p class="eyebrow">{{ slide().label }}</p>
+        <h1>{{ slide().title }} <em>{{ slide().accent }}</em></h1>
+        <p>{{ slide().description }}</p>
+        <div class="actions">
+          <a class="button light" [routerLink]="slide().route">{{ slide().action }} <span aria-hidden="true">→</span></a>
+          @if (selected() === 0) { <a class="hero-link" routerLink="/doctors">Meet our doctors</a> }
+        </div>
+      </div>
+      <div class="dots" aria-label="Choose a highlight">
+        @for (item of slides; track item.label; let i = $index) {
+          <button type="button" [attr.aria-label]="item.label" [attr.aria-pressed]="selected() === i" (click)="selected.set(i)"></button>
+        }
+      </div>
+    </div>
+    <img class="feature-image" [src]="'images/' + slide().image" [alt]="slide().alt" fetchpriority="high">
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <header class="section-title">
+      <p class="eyebrow">Our specialties</p>
+      <h2>Featured departments</h2>
+      <p>Specialized care for every stage of life.</p>
+    </header>
+    <vitalis-specialties />
+    <div class="center"><a class="button secondary" routerLink="/specialties">View all specialties</a></div>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap">
+    <vitalis-about><a class="button about-action" routerLink="/about">Get to know us</a></vitalis-about>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <header class="section-title">
+      <p class="eyebrow">Our team</p>
+      <h2>Meet our doctors</h2>
+      <p>Get to know the specialists you can book through Vitalis.</p>
+    </header>
+    <vitalis-doctors [list]="doctors" />
+    <div class="center"><a class="button secondary" routerLink="/doctors">View all doctors</a></div>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap">
+    <header class="section-title"><p class="eyebrow">Visit us</p><h2>Find Vitalis in Bogotá</h2></header>
+    <div class="split">
+      <a class="map-link" routerLink="/contact">
+        <img src="images/bogota-map.png" alt="Illustrative map of the three Vitalis clinics in Bogotá" loading="lazy">
+        <span>View our clinics <span aria-hidden="true">→</span></span>
+      </a>
+      <figure class="card testimonial">
+        <p class="stars" aria-label="Five out of five stars">★★★★★</p>
+        <blockquote>“I booked my appointment in minutes and found exactly the specialist I needed. The Vitalis team made the whole visit feel easy.”</blockquote>
+        <figcaption><strong>Carlos Emerson</strong><br><small>Illustrative patient story</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
