@@ -46,19 +46,19 @@
     <div class="center"><a class="button secondary" routerLink="/doctors">View all doctors</a></div>
   </div>
 </section>
-<section class="section tint">
-  <div class="wrap">
-    <header class="section-title"><p class="eyebrow">Visit us</p><h2>Find Vitalis in Bogotá</h2></header>
-    <div class="split">
-      <a class="map-link" routerLink="/contact">
-        <img src="images/bogota-map.png" alt="Illustrative map of the three Vitalis clinics in Bogotá" loading="lazy">
-        <span>View our clinics <span aria-hidden="true">→</span></span>
-      </a>
-      <figure class="card testimonial">
-        <p class="stars" aria-label="Five out of five stars">★★★★★</p>
-        <blockquote>“I booked my appointment in minutes and found exactly the specialist I needed. The Vitalis team made the whole visit feel easy.”</blockquote>
-        <figcaption><strong>Carlos Emerson</strong><br><small>Illustrative patient story</small></figcaption>
-      </figure>
+<section class="section tint home-locations" aria-label="Nearby clinics and patient story">
+  <div class="wrap stack">
+    <div class="card">
+      @defer {
+        <vitalis-nearby-search />
+      } @placeholder {
+        <div class="nearby-placeholder" aria-hidden="true"></div>
+      }
     </div>
+    <figure class="card testimonial">
+      <p class="stars" aria-label="Five out of five stars">★★★★★</p>
+      <blockquote>“I booked my appointment in minutes and found exactly the specialist I needed. The Vitalis team made the whole visit feel easy.”</blockquote>
+      <figcaption><strong>Carlos Emerson</strong><br><small>Illustrative patient story</small></figcaption>
+    </figure>
   </div>
 </section>

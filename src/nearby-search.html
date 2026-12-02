@@ -1,0 +1,32 @@
+<section class="nearby-section" aria-labelledby="nearby-title">
+  <div class="nearby-heading">
+    <div>
+      <h2 id="nearby-title">Clinics near you</h2>
+      <p>Search for clinics and hospitals within {{ radius }} km. An approximate search area is sent to the map provider.</p>
+    </div>
+    <button type="button" (click)="findNearby()" [disabled]="busy()">
+      {{ busy() ? 'Finding nearby clinics…' : 'Use my location' }}
+    </button>
+  </div>
+  <p class="nearby-status" role="status">{{ status() }}</p>
+  @if (position(); as center) {
+    <div class="nearby-grid">
+      <div class="nearby-map-frame">
+        <vitalis-nearby-map #clinicMap [position]="center" [places]="places()" />
+        <p class="nearby-legend"><span class="legend-user"></span> Your location <span class="legend-clinic"></span> Clinic or hospital</p>
+      </div>
+      @if (places().length) {
+        <ol class="nearby-results" aria-label="Nearby facilities by distance">
+          @for (place of places(); track place.id) {
+            <li>
+              <button type="button" class="nearby-result" (click)="clinicMap.show(place.id)">
+                <strong>{{ place.name }}</strong>
+                <span>{{ place.kind }} · {{ place.distanceKm.toFixed(1) }} km</span>
+              </button>
+            </li>
+          }
+        </ol>
+      }
+    </div>
+  }
+</section>

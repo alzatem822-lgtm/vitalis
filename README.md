@@ -30,7 +30,7 @@ All application code lives directly in `src/`. There is one shared `styles.css`.
 | Login and session | `/auth/login`, `auth.ts`, `store.ts`, `routes.ts` | Open `/account` signed out. Try an incorrect password, sign in, reload, then sign out. |
 | Frontend practices | `src/` | Find typed models, Angular services, reusable components, lazy-loaded private screens, shared CSS variables and accessible labels. |
 | Cookies | `Cookies` in `store.ts`, Contact and footer | Accept, choose a clinic, reload, then reset cookie preferences. Decline and choose again to test the temporary selection. |
-| Geolocation | `/contact`, `ClinicLocation` in `store.ts` | Use **Use my location**, grant or deny permission, then select a clinic result to open its map marker. |
+| Geolocation | `/home`, `/contact`, `ClinicLocation` in `store.ts` | Use **Use my location**, grant or deny permission, then select a clinic result to open its map marker. |
 | Responsive layout | `styles.css`, `header.html` | Check the site at 360, 768 and 1280 pixels and open the mobile menu. |
 | Drag and drop | `/account`, `account.ts` | Add two favorite doctors. Drag one, then use the arrow buttons. Reload to confirm the order persists. |
 | Appointments | `/appointments/new`, `/account`, `account.ts` | Book from a doctor card, review the details, confirm, then cancel through My account. |
@@ -50,7 +50,7 @@ The local `simplified` branch starts from the original Vitalis history, includin
 1. Open each public menu. On Specialties, choose Cardiology, then book from a doctor card while signed out.
 2. Create a fictional account. Check that the doctor carries through to the booking form, pick a clinic and a future time, and confirm.
 3. Open My account. Reload to check persistence. Add two favorites, drag them, use the move buttons and cancel the booking.
-4. Open Contact. Test location permission and manual selection. Accept cookies, save a clinic, reload, then reset preferences from the footer.
+4. Test location permission on Home or Contact, then try manual demo-clinic selection on Contact. Accept cookies, save a clinic, reload, then reset preferences from the footer.
 5. Narrow the browser to 360 pixels and open the mobile menu. Sign out and verify that My account requires sign-in.
 
 ## Demo limits

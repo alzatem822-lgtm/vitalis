@@ -128,22 +128,19 @@ export class NearbyMap {
   }
 }
 
-@Component({ imports: [RouterLink, NearbyMap], templateUrl: './contact.html' })
-export class ContactPage {
-  private readonly cookies = inject(Cookies);
+@Component({
+  selector: 'vitalis-nearby-search',
+  imports: [NearbyMap],
+  templateUrl: './nearby-search.html',
+})
+export class NearbySearch {
   private readonly location = inject(ClinicLocation);
   private readonly nearby = inject(NearbyClinics);
-  readonly clinics = clinics;
   readonly radius = searchRadiusKm;
-  readonly selected = computed(() => clinics.find(clinic => clinic.id === this.cookies.clinic()));
   readonly busy = signal(false);
   readonly status = signal('');
   readonly position = signal<Coordinates | null>(null);
   readonly places = signal<NearbyPlace[]>([]);
-
-  select(id: string) {
-    this.cookies.rememberClinic(id);
-  }
 
   async findNearby() {
     this.busy.set(true);
@@ -164,5 +161,16 @@ export class ContactPage {
     } finally {
       this.busy.set(false);
     }
+  }
+}
+
+@Component({ imports: [RouterLink, NearbySearch], templateUrl: './contact.html' })
+export class ContactPage {
+  private readonly cookies = inject(Cookies);
+  readonly clinics = clinics;
+  readonly selected = computed(() => clinics.find(clinic => clinic.id === this.cookies.clinic()));
+
+  select(id: string) {
+    this.cookies.rememberClinic(id);
   }
 }

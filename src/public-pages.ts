@@ -2,6 +2,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Doctor, doctors, specialties, Specialty } from './catalog';
 import { DemoStore } from './store';
+import { NearbySearch } from './nearby';
 
 @Component({
   selector: 'vitalis-specialties',
@@ -32,7 +33,7 @@ export class DoctorCards {
 export class AboutPanel {}
 
 @Component({
-  imports: [RouterLink, SpecialtyCards, DoctorCards, AboutPanel],
+  imports: [RouterLink, SpecialtyCards, DoctorCards, AboutPanel, NearbySearch],
   templateUrl: './home.html',
 })
 export class HomePage {
@@ -44,9 +45,9 @@ export class HomePage {
     { title: 'Meet the people', accent: 'behind your care.', label: 'Our medical team', image: 'team.jpg',
       alt: 'Members of the medical team', route: '/doctors', action: 'Explore our doctors',
       description: 'Explore our doctors by specialty and find the right fit for your next visit.' },
-    { title: 'Find a clinic', accent: 'near you.', label: 'Care in Bogotá', image: 'bogota-map.png',
-      alt: 'Illustrative map of clinic locations in Bogotá', route: '/contact', action: 'Explore our clinics',
-      description: 'Explore our three Bogotá demo locations or use your location to find clinics and hospitals near you.' },
+    { title: 'Find a clinic', accent: 'near you.', label: 'Care near you', image: 'olivia.jpg',
+      alt: 'A Vitalis specialist', route: '/contact', action: 'Find nearby clinics',
+      description: 'Use your location to find nearby clinics and hospitals.' },
   ];
   readonly selected = signal(0);
   readonly slide = computed(() => this.slides[this.selected()]);

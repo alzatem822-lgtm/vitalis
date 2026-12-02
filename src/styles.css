@@ -114,13 +114,12 @@ p, small { color: var(--muted); }
 .doctor-details { padding: 1rem; }
 .doctor-details p { margin: .3rem 0 .7rem; }
 .favorite { font-size: 1.25rem; padding-block: .35rem; }
-.map-link { position: relative; display: block; background: white; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.map-link img { width: 100%; object-fit: cover; aspect-ratio: 2.1; }
-.map-link > span { position: absolute; bottom: .6rem; right: .6rem; background: white; border-radius: .65rem; padding: .55rem .75rem; font-weight: 700; font-size: .85rem; }
 .testimonial { padding: clamp(1.25rem, 3.8vw, 2.75rem); }
 .testimonial blockquote { margin: .6rem 0 1rem; }
 .stars { color: #926016; letter-spacing: .15em; }
 .nearby-section, .demo-clinics { margin-top: 2.5rem; }
+.home-locations .nearby-section { margin-top: 0; }
+.nearby-placeholder { min-height: 6rem; }
 .nearby-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .nearby-heading p { margin-top: .5rem; }
 .nearby-status:not(:empty) { margin-top: 1rem; }
